@@ -1,0 +1,52 @@
+export const BRAND = {
+  name: 'Dreammakers Villa Cakes & Events',
+  shortName: 'DreammakersVilla',
+  displayTitle: 'DREAMMAKERS VILLA',
+  domainMark: 'DREAMMAKERS',
+  subtitle: 'Cakes & Events',
+  tagline: 'Made with love, baked with perfection.',
+  announcement: 'Fresh cakes, pastries & party trays daily — order on WhatsApp for pickup in Jos',
+  overview:
+    'A multi-service creative enterprise specialising in cake artistry, confectionery, culinary production, event services and professional skills development.',
+  heroSubline:
+    'Combining craftsmanship, creativity and attention to detail to turn every celebration into a lasting memory.',
+  locationShort: 'Kalwa Shopping Complex, Jos',
+  addressLines: [
+    '88 Yakubu Gowon Way,',
+    'Kalwa Shopping Complex,',
+    'Off Zarmaganda Junction, Jos, Plateau State.',
+  ],
+  email: 'dreammakersvilla74@gmail.com',
+  phones: [
+    { display: '0803 321 0558', tel: '+2348033210558', international: '2348033210558', label: 'Primary WhatsApp & Orders' },
+    { display: '0903 597 9945', tel: '+2349035979945', international: '2349035979945', label: 'Calls & Bookings' },
+  ],
+  links: {
+    whatsappBusiness: 'https://wa.me/message/T4FI4W3W66GWF1',
+    whatsappQr: 'https://wa.me/qr/5W5BNHY4P6SJI1',
+    instagram: 'https://www.instagram.com/dmv_cakes74?lqvp=MWNtejZsc3ZieW5jaQ==',
+    instagramHandle: '@dmv_cakes74',
+    facebookMain: 'https://www.facebook.com/share/1HoS3VrQfa/',
+    facebookAlt: 'https://www.facebook.com/share/1CnDo951ZJ/',
+  },
+};
+
+export const NAV_ITEMS = [
+  { id: 'home', label: 'Home' },
+  { id: 'cakes', label: 'Cakes' },
+  { id: 'pastries', label: 'Pastries' },
+  { id: 'foods', label: 'Foods' },
+  { id: 'drinks', label: 'Drinks' },
+  { id: 'events', label: 'Events' },
+  { id: 'training', label: 'Training' },
+  { id: 'alumni', label: 'Alumni' },
+  { id: 'contact', label: 'Contact' },
+];
+
+export function buildWhatsAppUrl(
+  message = "Hello Dreammakers Villa Cakes & Events! I'd love to place an order.",
+  phoneIndex = 0
+) {
+  const phone = BRAND.phones[phoneIndex] || BRAND.phones[0];
+  return `https://wa.me/${phone.international}?text=${encodeURIComponent(message)}`;
+}
