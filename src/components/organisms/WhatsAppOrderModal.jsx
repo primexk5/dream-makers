@@ -25,8 +25,11 @@ import {
   createOrderImage,
   downloadBlob,
   getOrderImageFilename,
+  toImageBlob,
 } from '../../utils/order';
 import { validateOrderValues } from '../../utils/orderValidation';
+
+const IMAGE_ATTACHMENT_NOTE = 'Order image attached below (downloaded to your device).';
 
 const ORDER_CATEGORIES = [
   { value: 'Custom Cake', label: 'Cake' },
@@ -125,7 +128,7 @@ export function WhatsAppOrderModal({ isOpen, initialItem, onClose }) {
     customerPhone: customerPhone || 'Not provided',
     pickupDate: pickupDate || 'To be confirmed',
   };
-  const composedMessage = buildOrderMessage(order);
+  const composedMessage = `${buildOrderMessage(order)}\n\n${IMAGE_ATTACHMENT_NOTE}`;
   const whatsappUrl = buildWhatsAppUrl(composedMessage, phoneIndex);
 
   const showStatus = (message, isError = false) => {
@@ -233,33 +236,55 @@ export function WhatsAppOrderModal({ isOpen, initialItem, onClose }) {
     setIsSending(true);
     showStatus('');
 
-    const opened = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-    if (!opened) {
-      const link = document.createElement('a');
-      link.href = whatsappUrl;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.click();
-    }
+    let imageDownloaded = false;
 
     try {
-      const blob = await createOrderImage(order);
-      const filename = getOrderImageFilename(order);
-      downloadBlob(blob, filename);
+      const image = await createOrderImage(order);
+      const blob = await toImageBlob(image);
+      downloadBlob(blob, `order-${Date.now()}.png`);
+      imageDownloaded = true;
+    } catch {
+      imageDownloaded = false;
+    }
+
+    window.setTimeout(() => {
+      const isMobile =
+        navigator.userAgentData?.mobile ||
+        /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+
+      if (isMobile) {
+        window.location.href = whatsappUrl;
+        return;
+      }
+
+      const opened = window.open(whatsappUrl, '_blank');
+      if (!opened) {
+        const link = document.createElement('a');
+        link.href = whatsappUrl;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.click();
+      }
+    }, 500);
+
+    try {
       const copied = await copyText(composedMessage);
       showStatus(
         copied
-          ? 'Direct WhatsApp chat opened. Image downloaded and message copied — attach the image in the chat.'
-          : 'Direct WhatsApp chat opened. Image downloaded — attach it in the chat.',
-        !copied
+          ? imageDownloaded
+            ? 'Opening WhatsApp chat. Image downloaded and message copied — attach the image in the chat.'
+            : 'Opening WhatsApp chat. Image download failed, but the message was copied.'
+          : imageDownloaded
+            ? 'Opening WhatsApp chat. Image downloaded — attach it in the chat.'
+            : 'Opening WhatsApp chat. Image download failed.',
+        !copied || !imageDownloaded
       );
     } catch {
-      const copied = await copyText(composedMessage);
       showStatus(
-        copied
-          ? 'Direct WhatsApp chat opened and message copied. Image generation failed.'
-          : 'Direct WhatsApp chat opened. Image generation failed.',
-        true
+        imageDownloaded
+          ? 'Opening WhatsApp chat. Image downloaded — attach it in the chat.'
+          : 'Opening WhatsApp chat. Image download failed.',
+        !imageDownloaded
       );
     } finally {
       setIsSending(false);

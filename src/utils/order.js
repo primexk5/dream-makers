@@ -301,6 +301,26 @@ export async function createOrderImage(order = {}) {
   });
 }
 
+export async function toImageBlob(image) {
+  if (image instanceof Blob) return image;
+
+  if (typeof image === 'string') {
+    const response = await fetch(image);
+    return response.blob();
+  }
+
+  if (typeof HTMLCanvasElement !== 'undefined' && image instanceof HTMLCanvasElement) {
+    return new Promise((resolve, reject) => {
+      image.toBlob((blob) => {
+        if (blob) resolve(blob);
+        else reject(new Error('Could not create the order image.'));
+      }, 'image/png');
+    });
+  }
+
+  throw new Error('Unsupported order image format.');
+}
+
 export function getOrderImageFilename(order = {}) {
   const slug = String(order.itemName || order.category || 'order')
     .toLowerCase()
