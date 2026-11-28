@@ -2,6 +2,7 @@ import { FiMapPin, FiPhone } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa6';
 import { Button, Heading, Text } from '../atoms';
 import { BRAND, buildWhatsAppUrl } from '../../tokens/brand';
+import { buildQuickOrderMessage } from '../../utils/order';
 
 export function ContactInfoBlock({ onOpenOrderModal }) {
   return (
@@ -21,7 +22,7 @@ export function ContactInfoBlock({ onOpenOrderModal }) {
                 {phone.display}
               </a>
               <a
-                href={buildWhatsAppUrl("Hello DreammakersVilla! I'd love to place an order.", index)}
+                href={buildWhatsAppUrl(buildQuickOrderMessage(), index)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wide text-leaf hover:underline"
@@ -57,7 +58,7 @@ export function ContactInfoBlock({ onOpenOrderModal }) {
           <Button
             variant="primary"
             size="lg"
-            href={buildWhatsAppUrl()}
+            href={buildWhatsAppUrl(buildQuickOrderMessage())}
             target="_blank"
           >
             ORDER NOW

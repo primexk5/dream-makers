@@ -2,11 +2,11 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { EASE } from './animation';
 import { PageTemplate } from './components/templates';
-import { AlumniPage, CatalogPage, ContactPage, HomePage } from './pages';
+import { AlumniPage, CatalogPage, ContactPage, HomePage, PolicyPage } from './pages';
 import { CATALOG_PAGE_CONFIG } from './data/pages';
 import { NAV_ITEMS } from './tokens/brand';
 
-const VALID_PAGES = new Set(NAV_ITEMS.map((item) => item.id));
+const VALID_PAGES = new Set([...NAV_ITEMS.map((item) => item.id), 'policies']);
 
 function readPageFromHash() {
   const hash = window.location.hash.replace('#', '').toLowerCase();
@@ -23,10 +23,18 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  const handleNavigate = (pageId) => {
+  const handleNavigate = (pageId, sectionId) => {
     const nextPage = VALID_PAGES.has(pageId) ? pageId : 'home';
     setCurrentPage(nextPage);
     window.location.hash = nextPage === 'home' ? '' : nextPage;
+
+    if (sectionId) {
+      window.setTimeout(() => {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 80);
+      return;
+    }
+
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -39,6 +47,10 @@ export default function App() {
   };
 
   const renderPage = () => {
+    if (currentPage === 'policies') {
+      return <PolicyPage />;
+    }
+
     if (currentPage === 'contact') {
       return (
         <ContactPage onOpenOrderModal={handleOpenOrderModal} />

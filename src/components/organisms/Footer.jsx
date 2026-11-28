@@ -2,6 +2,13 @@ import { FaFacebookF, FaInstagram, FaWhatsapp } from 'react-icons/fa6';
 import { Logo } from '../atoms';
 import { BRAND, NAV_ITEMS } from '../../tokens/brand';
 
+const POLICY_LINKS = [
+  { label: 'Privacy Policy', id: 'privacy' },
+  { label: 'Refund Policy', id: 'refunds' },
+  { label: 'Terms & Conditions', id: 'terms' },
+  { label: 'Payments', id: 'payments' },
+];
+
 export function Footer({ onNavigate, onOpenCookieSettings }) {
   return (
     <footer className="w-full bg-chocolate text-cream">
@@ -117,7 +124,20 @@ export function Footer({ onNavigate, onOpenCookieSettings }) {
           </div>
         </div>
 
-        <div className="border-t border-cream/15 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-semibold text-cream/60">
+        <div className="border-t border-cream/15 mt-10 pt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-bold text-cream/85">
+          {POLICY_LINKS.map((link) => (
+            <button
+              key={link.id}
+              type="button"
+              onClick={() => onNavigate('policies', link.id)}
+              className="underline underline-offset-4 hover:text-sunshine cursor-pointer"
+            >
+              {link.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="border-t border-cream/15 mt-4 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-semibold text-cream/60">
           <p>© {new Date().getFullYear()} {BRAND.name}. Made with love, baked with perfection.</p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <button

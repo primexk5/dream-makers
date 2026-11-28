@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { buildWhatsAppUrl } from '../../tokens/brand';
+import { buildProductOrderMessage } from '../../utils/order';
 import { getProductImage } from '../../data/images';
 import { fadeUp, hoverLift } from '../../animation';
 
@@ -15,9 +16,10 @@ export function ProductCard({ item, onOrderClick }) {
   const ctaLabel = getCtaLabel(item);
   const isTraining = String(item.category || '').toLowerCase() === 'training';
   const whatsappHref = buildWhatsAppUrl(
-    isTraining
-      ? `Hello Dreammakers Villa! I'd like to enroll in "${item.name}" (${item.serves}).`
-      : `Hello Dreammakers Villa! I'd like to order "${item.name}" (${item.serves}).`
+    buildProductOrderMessage({
+      ...item,
+      category: isTraining ? 'Culinary Training' : item.category,
+    })
   );
 
   const buttonClasses = item.featured

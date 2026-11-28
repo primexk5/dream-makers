@@ -1,3 +1,5 @@
+import { buildQuickOrderMessage } from '../utils/order';
+
 export const BRAND = {
   name: 'Dreammakers Villa Cakes & Events',
   shortName: 'DreammakersVilla',
@@ -44,7 +46,7 @@ export const NAV_ITEMS = [
 ];
 
 export function buildWhatsAppUrl(
-  message = "Hello Dreammakers Villa Cakes & Events! I'd love to place an order.",
+  message = buildQuickOrderMessage(),
   phoneIndex = 0
 ) {
   const phone = BRAND.phones[phoneIndex] || BRAND.phones[0];

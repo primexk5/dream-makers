@@ -3,6 +3,7 @@ import { FaFacebookF, FaInstagram, FaQrcode, FaWhatsapp } from 'react-icons/fa6'
 import { motion } from 'motion/react';
 import { Logo } from '../atoms';
 import { BRAND, buildWhatsAppUrl } from '../../tokens/brand';
+import { buildQuickOrderMessage } from '../../utils/order';
 import { viewportOnce } from '../../animation';
 
 export function ContactSection({ onOpenOrderModal }) {
@@ -48,7 +49,7 @@ export function ContactSection({ onOpenOrderModal }) {
                       {phone.display}
                     </a>
                     <a
-                      href={buildWhatsAppUrl("Hello Dreammakers Villa Cakes & Events! I'd love to order.", idx)}
+                      href={buildWhatsAppUrl(buildQuickOrderMessage(), idx)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-xs font-bold text-leaf hover:underline inline-flex items-center gap-1"
