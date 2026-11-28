@@ -57,17 +57,6 @@ function FieldError({ id, message }) {
   );
 }
 
-function canShareOrderFiles() {
-  if (typeof navigator === 'undefined' || typeof navigator.share !== 'function') return false;
-
-  try {
-    const probe = new File([''], 'dreammakers-order.png', { type: 'image/png' });
-    return typeof navigator.canShare !== 'function' || navigator.canShare({ files: [probe] });
-  } catch {
-    return false;
-  }
-}
-
 export function WhatsAppOrderModal({ isOpen, initialItem, onClose }) {
   const [category, setCategory] = useState(() => getInitialCategory(initialItem));
   const [itemName, setItemName] = useState(() => initialItem?.name || '');
@@ -244,47 +233,33 @@ export function WhatsAppOrderModal({ isOpen, initialItem, onClose }) {
     setIsSending(true);
     showStatus('');
 
-    const shareWithFile = canShareOrderFiles();
-    if (!shareWithFile) window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    const opened = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    if (!opened) {
+      const link = document.createElement('a');
+      link.href = whatsappUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.click();
+    }
 
     try {
       const blob = await createOrderImage(order);
       const filename = getOrderImageFilename(order);
-
-      if (shareWithFile) {
-        const file = new File([blob], filename, { type: 'image/png' });
-        try {
-          await navigator.share({
-            title: 'Dreammakers Villa order',
-            text: composedMessage,
-            files: [file],
-          });
-          onClose();
-          return;
-        } catch (error) {
-          if (error?.name === 'AbortError') {
-            showStatus('Sharing cancelled. Your order image is ready.');
-            return;
-          }
-          window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-        }
-      }
-
       downloadBlob(blob, filename);
       const copied = await copyText(composedMessage);
       showStatus(
         copied
-          ? 'Image downloaded and message copied. Attach the image in WhatsApp.'
-          : 'Image downloaded. WhatsApp opened with your order details.',
+          ? 'Direct WhatsApp chat opened. Image downloaded and message copied — attach the image in the chat.'
+          : 'Direct WhatsApp chat opened. Image downloaded — attach it in the chat.',
         !copied
       );
     } catch {
       const copied = await copyText(composedMessage);
       showStatus(
         copied
-          ? 'Message copied and WhatsApp opened. Please create the image again if needed.'
-          : 'Could not create the image. WhatsApp opened with your order details.',
-        !copied
+          ? 'Direct WhatsApp chat opened and message copied. Image generation failed.'
+          : 'Direct WhatsApp chat opened. Image generation failed.',
+        true
       );
     } finally {
       setIsSending(false);
@@ -560,11 +535,11 @@ export function WhatsAppOrderModal({ isOpen, initialItem, onClose }) {
                   type="button"
                   onClick={handleSend}
                   disabled={isSending}
-                  aria-label="Send order with an attached image on WhatsApp"
+                  aria-label="Open direct WhatsApp chat and download the order image"
                   className="w-full inline-flex items-center justify-center gap-2 bg-chocolate hover:bg-tangerine disabled:opacity-60 text-white font-sans font-bold text-sm py-3 px-6 rounded-full transition-colors cursor-pointer"
                 >
                   <FaWhatsapp className="w-4 h-4" />
-                  {isSending ? 'PREPARING ORDER...' : 'SEND + IMAGE'}
+                  {isSending ? 'OPENING CHAT...' : 'DIRECT DM + IMAGE'}
                 </button>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">

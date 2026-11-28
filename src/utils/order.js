@@ -199,23 +199,48 @@ export async function createOrderImage(order = {}) {
   ctx.fillStyle = COLORS.chocolate;
   ctx.fill();
 
-  ctx.font = "700 52px 'Archivo Black', Arial, sans-serif";
-  ctx.fillStyle = '#FFFFFF';
-  ctx.fillText('DREAMMAKERS', 100, 118);
-  const brandWidth = ctx.measureText('DREAMMAKERS').width;
-  ctx.fillStyle = COLORS.tangerine;
-  ctx.fillText('VILLA', 100 + brandWidth + 10, 118);
+  const lowerCat = String(order.category || '').toLowerCase();
+  const badgeText = lowerCat.includes('train')
+    ? 'TRAINING SLIP'
+    : lowerCat.includes('event')
+      ? 'EVENT INQUIRY'
+      : 'ORDER / ENQUIRE';
 
-  ctx.font = '700 24px Inter, Arial, sans-serif';
-  ctx.fillStyle = COLORS.sunshine;
-  ctx.fillText('CAKES · PASTRIES · EVENTS', 102, 188);
+  ctx.font = '700 20px Inter, Arial, sans-serif';
+  const badgeTextWidth = ctx.measureText(badgeText).width;
+  const badgeWidth = Math.ceil(badgeTextWidth) + 44;
+  const badgeHeight = 52;
+  const badgeX = 980 - badgeWidth;
+  const badgeY = 114;
 
-  roundedRect(ctx, 700, 116, 266, 62, 31);
+  roundedRect(ctx, badgeX, badgeY, badgeWidth, badgeHeight, badgeHeight / 2);
   ctx.fillStyle = COLORS.tangerine;
   ctx.fill();
-  ctx.font = '700 22px Inter, Arial, sans-serif';
   ctx.fillStyle = '#FFFFFF';
-  ctx.fillText('ORDER / ENQUIRE', 722, 135);
+  ctx.fillText(badgeText, badgeX + 22, badgeY + 16);
+
+  const maxBrandWidth = badgeX - 100 - 28;
+  let brandFontSize = 42;
+  let brandWidth = 0;
+  let villaWidth = 0;
+
+  while (brandFontSize > 28) {
+    ctx.font = `700 ${brandFontSize}px 'Archivo Black', Arial, sans-serif`;
+    brandWidth = ctx.measureText('DREAMMAKERS').width;
+    villaWidth = ctx.measureText('VILLA').width;
+    if (brandWidth + 10 + villaWidth <= maxBrandWidth) break;
+    brandFontSize -= 2;
+  }
+
+  const brandY = 114 + Math.round((badgeHeight - brandFontSize) / 2);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillText('DREAMMAKERS', 100, brandY);
+  ctx.fillStyle = COLORS.tangerine;
+  ctx.fillText('VILLA', 100 + brandWidth + 10, brandY);
+
+  ctx.font = '700 22px Inter, Arial, sans-serif';
+  ctx.fillStyle = COLORS.sunshine;
+  ctx.fillText('CAKES · PASTRIES · EVENTS', 102, 184);
 
   ctx.font = "700 56px 'Archivo Black', Arial, sans-serif";
   ctx.fillStyle = COLORS.chocolate;
