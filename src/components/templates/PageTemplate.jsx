@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { motion, useScroll, useSpring } from 'motion/react';
 import {
   AnnouncementBar,
+  CookieConsentCard,
   Footer,
   Navbar,
   StickyWhatsAppButton,
@@ -32,6 +34,8 @@ export function PageTemplate({
   onCloseOrderModal,
   children,
 }) {
+  const [cookieSettingsOpen, setCookieSettingsOpen] = useState(false);
+
   return (
     <div className="min-h-screen flex flex-col bg-white text-chocolate">
       <ScrollProgress />
@@ -44,8 +48,16 @@ export function PageTemplate({
 
       <main className="flex-1">{children}</main>
 
-      <Footer onNavigate={onNavigate} />
+      <Footer
+        onNavigate={onNavigate}
+        onOpenCookieSettings={() => setCookieSettingsOpen(true)}
+      />
       <StickyWhatsAppButton onClick={() => onOpenOrderModal()} />
+
+      <CookieConsentCard
+        isOpen={cookieSettingsOpen}
+        onClose={() => setCookieSettingsOpen(false)}
+      />
 
       <WhatsAppOrderModal
         isOpen={orderModalState.isOpen}

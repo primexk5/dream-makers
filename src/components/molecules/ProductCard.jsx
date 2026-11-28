@@ -3,9 +3,21 @@ import { buildWhatsAppUrl } from '../../tokens/brand';
 import { getProductImage } from '../../data/images';
 import { fadeUp, hoverLift } from '../../animation';
 
+function getCtaLabel(item) {
+  if (item.ctaLabel) return item.ctaLabel;
+  const cat = String(item.category || '').toLowerCase();
+  if (cat === 'training') return 'Enroll Now';
+  if (cat === 'events') return 'Book Event';
+  return 'Order Now';
+}
+
 export function ProductCard({ item, onOrderClick }) {
+  const ctaLabel = getCtaLabel(item);
+  const isTraining = String(item.category || '').toLowerCase() === 'training';
   const whatsappHref = buildWhatsAppUrl(
-    `Hello DreammakersVilla! I'd like to order "${item.name}" (${item.serves}).`
+    isTraining
+      ? `Hello Dreammakers Villa! I'd like to enroll in "${item.name}" (${item.serves}).`
+      : `Hello Dreammakers Villa! I'd like to order "${item.name}" (${item.serves}).`
   );
 
   const buttonClasses = item.featured
@@ -46,7 +58,7 @@ export function ProductCard({ item, onOrderClick }) {
               whileTap={{ scale: 0.96 }}
               className={`w-full py-2.5 px-5 rounded-xl font-sans font-bold text-[11px] uppercase tracking-[0.12em] transition-colors duration-150 cursor-pointer ${buttonClasses}`}
             >
-              Order Now
+              {ctaLabel}
             </motion.button>
           ) : (
             <motion.a
@@ -57,7 +69,7 @@ export function ProductCard({ item, onOrderClick }) {
               whileTap={{ scale: 0.96 }}
               className={`block w-full py-2.5 px-5 rounded-xl font-sans font-bold text-[11px] uppercase tracking-[0.12em] transition-colors duration-150 ${buttonClasses}`}
             >
-              Order Now
+              {ctaLabel}
             </motion.a>
           )}
         </div>

@@ -2,7 +2,7 @@ import { FaFacebookF, FaInstagram, FaWhatsapp } from 'react-icons/fa6';
 import { Logo } from '../atoms';
 import { BRAND, NAV_ITEMS } from '../../tokens/brand';
 
-export function Footer({ onNavigate }) {
+export function Footer({ onNavigate, onOpenCookieSettings }) {
   return (
     <footer className="w-full bg-chocolate text-cream">
       <div className="w-full max-w-6xl mx-auto px-4 sm:px-8 py-12">
@@ -119,7 +119,17 @@ export function Footer({ onNavigate }) {
 
         <div className="border-t border-cream/15 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-semibold text-cream/60">
           <p>© {new Date().getFullYear()} {BRAND.name}. Made with love, baked with perfection.</p>
-          <p>Kalwa Shopping Mall, Jos</p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={onOpenCookieSettings}
+              className="font-bold text-cream/90 underline underline-offset-4 hover:text-sunshine cursor-pointer"
+            >
+              Privacy &amp; Cookies
+            </button>
+            <span aria-hidden="true">•</span>
+            <p>Kalwa Shopping Mall, Jos</p>
+          </div>
         </div>
       </div>
     </footer>
