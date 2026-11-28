@@ -64,6 +64,7 @@ export function buildOrderMessage(order = {}) {
     ...(customerLines.length ? ['', '*Customer Info*', ...customerLines] : []),
     '',
     '━━━━━━━━━━━━━━',
+    '📎 _Order image attached below (downloaded to your device)._',
     closingLine,
   ]
     .join('\n')
@@ -94,6 +95,7 @@ export function buildQuickOrderMessage() {
 
 const CANVAS_WIDTH = 1080;
 const CANVAS_HEIGHT = 1600;
+const CANVAS_SCALE = 0.75;
 
 const COLORS = {
   background: '#FFF9F3',
@@ -176,24 +178,28 @@ export async function createOrderImage(order = {}) {
   if (document.fonts?.ready) await document.fonts.ready;
 
   const canvas = document.createElement('canvas');
-  canvas.width = CANVAS_WIDTH;
-  canvas.height = CANVAS_HEIGHT;
+  canvas.width = Math.round(CANVAS_WIDTH * CANVAS_SCALE);
+  canvas.height = Math.round(CANVAS_HEIGHT * CANVAS_SCALE);
 
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas is not available in this browser.');
 
+  ctx.scale(CANVAS_SCALE, CANVAS_SCALE);
   ctx.textBaseline = 'top';
   ctx.fillStyle = COLORS.background;
   ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
-  ctx.save();
-  ctx.shadowColor = 'rgba(59, 36, 24, 0.18)';
-  ctx.shadowBlur = 44;
-  ctx.shadowOffsetY = 16;
+  // Lightweight layered card shadow (avoids slow 44px CPU shadowBlur)
+  roundedRect(ctx, 56, 68, 968, 1488, 48);
+  ctx.fillStyle = 'rgba(59, 36, 24, 0.08)';
+  ctx.fill();
+
   roundedRect(ctx, 56, 56, 968, 1488, 48);
   ctx.fillStyle = COLORS.card;
   ctx.fill();
-  ctx.restore();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = 'rgba(59, 36, 24, 0.1)';
+  ctx.stroke();
 
   roundedRect(ctx, 56, 56, 968, 232, 48);
   ctx.fillStyle = COLORS.chocolate;

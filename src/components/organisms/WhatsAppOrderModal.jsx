@@ -17,7 +17,7 @@ import {
 import { FaWhatsapp } from 'react-icons/fa6';
 import { AnimatePresence, motion } from 'motion/react';
 import { CardSurface, Heading } from '../atoms';
-import { BRAND, buildWhatsAppUrl } from '../../tokens/brand';
+import { BRAND, buildWhatsAppUrl, isMobileDevice } from '../../tokens/brand';
 import { EASE } from '../../animation';
 import {
   buildOrderMessage,
@@ -28,8 +28,6 @@ import {
   toImageBlob,
 } from '../../utils/order';
 import { validateOrderValues } from '../../utils/orderValidation';
-
-const IMAGE_ATTACHMENT_NOTE = 'Order image attached below (downloaded to your device).';
 
 const ORDER_CATEGORIES = [
   { value: 'Custom Cake', label: 'Cake' },
@@ -128,7 +126,7 @@ export function WhatsAppOrderModal({ isOpen, initialItem, onClose }) {
     customerPhone: customerPhone || 'Not provided',
     pickupDate: pickupDate || 'To be confirmed',
   };
-  const composedMessage = `${buildOrderMessage(order)}\n\n${IMAGE_ATTACHMENT_NOTE}`;
+  const composedMessage = buildOrderMessage(order);
   const whatsappUrl = buildWhatsAppUrl(composedMessage, phoneIndex);
 
   const showStatus = (message, isError = false) => {
@@ -248,16 +246,12 @@ export function WhatsAppOrderModal({ isOpen, initialItem, onClose }) {
     }
 
     window.setTimeout(() => {
-      const isMobile =
-        navigator.userAgentData?.mobile ||
-        /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-
-      if (isMobile) {
+      if (isMobileDevice()) {
         window.location.href = whatsappUrl;
         return;
       }
 
-      const opened = window.open(whatsappUrl, '_blank');
+      const opened = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
       if (!opened) {
         const link = document.createElement('a');
         link.href = whatsappUrl;
@@ -265,7 +259,7 @@ export function WhatsAppOrderModal({ isOpen, initialItem, onClose }) {
         link.rel = 'noopener noreferrer';
         link.click();
       }
-    }, 500);
+    }, 150);
 
     try {
       const copied = await copyText(composedMessage);

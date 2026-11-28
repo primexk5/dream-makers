@@ -45,10 +45,24 @@ export const NAV_ITEMS = [
   { id: 'contact', label: 'Contact' },
 ];
 
+export function isMobileDevice() {
+  if (typeof navigator === 'undefined') return false;
+  return Boolean(
+    navigator.userAgentData?.mobile ||
+      /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
+  );
+}
+
 export function buildWhatsAppUrl(
   message = buildQuickOrderMessage(),
   phoneIndex = 0
 ) {
   const phone = BRAND.phones[phoneIndex] || BRAND.phones[0];
-  return `https://wa.me/${phone.international}?text=${encodeURIComponent(message)}`;
+  const encodedText = encodeURIComponent(message);
+
+  if (isMobileDevice()) {
+    return `https://api.whatsapp.com/send?phone=${phone.international}&text=${encodedText}`;
+  }
+
+  return `https://web.whatsapp.com/send?phone=${phone.international}&text=${encodedText}`;
 }
