@@ -21,7 +21,7 @@ import { BRAND, buildWhatsAppUrl, isMobileDevice } from '../../tokens/brand';
 import { EASE } from '../../animation';
 import {
   buildOrderMessage,
-  copyText,
+  copyImage,
   createOrderImage,
   downloadBlob,
   getOrderImageFilename,
@@ -206,11 +206,18 @@ export function WhatsAppOrderModal({ isOpen, initialItem, onClose }) {
   };
 
   const handleCopy = async () => {
-    const copied = await copyText(composedMessage);
-    showStatus(
-      copied ? 'Formatted order message copied.' : 'Could not copy automatically. Please select the message manually.',
-      !copied
-    );
+    try {
+      const blob = await toImageBlob(await createOrderImage(order));
+      const copied = await copyImage(blob);
+      showStatus(
+        copied
+          ? 'Order image copied to clipboard.'
+          : 'Could not copy the image. Use IMAGE to download it instead.',
+        !copied
+      );
+    } catch {
+      showStatus('Could not create the order image. Please try again.', true);
+    }
   };
 
   const handleDownload = async () => {
@@ -235,14 +242,17 @@ export function WhatsAppOrderModal({ isOpen, initialItem, onClose }) {
     showStatus('');
 
     let imageDownloaded = false;
+    let imageCopied = false;
 
     try {
       const image = await createOrderImage(order);
       const blob = await toImageBlob(image);
       downloadBlob(blob, `order-${Date.now()}.png`);
       imageDownloaded = true;
+      imageCopied = await copyImage(blob);
     } catch {
       imageDownloaded = false;
+      imageCopied = false;
     }
 
     window.setTimeout(() => {
@@ -261,28 +271,15 @@ export function WhatsAppOrderModal({ isOpen, initialItem, onClose }) {
       }
     }, 150);
 
-    try {
-      const copied = await copyText(composedMessage);
-      showStatus(
-        copied
-          ? imageDownloaded
-            ? 'Opening WhatsApp chat. Image downloaded and message copied — attach the image in the chat.'
-            : 'Opening WhatsApp chat. Image download failed, but the message was copied.'
-          : imageDownloaded
-            ? 'Opening WhatsApp chat. Image downloaded — attach it in the chat.'
-            : 'Opening WhatsApp chat. Image download failed.',
-        !copied || !imageDownloaded
-      );
-    } catch {
-      showStatus(
-        imageDownloaded
-          ? 'Opening WhatsApp chat. Image downloaded — attach it in the chat.'
-          : 'Opening WhatsApp chat. Image download failed.',
-        !imageDownloaded
-      );
-    } finally {
-      setIsSending(false);
-    }
+    showStatus(
+      imageCopied
+        ? 'Opening WhatsApp chat. Image copied to clipboard — paste it in the chat.'
+        : imageDownloaded
+          ? 'Opening WhatsApp chat. Image downloaded — paste or attach it in the chat.'
+          : 'Opening WhatsApp chat. Image generation failed.',
+      !imageCopied && !imageDownloaded
+    );
+    setIsSending(false);
   };
 
   return (
@@ -554,7 +551,7 @@ export function WhatsAppOrderModal({ isOpen, initialItem, onClose }) {
                   type="button"
                   onClick={handleSend}
                   disabled={isSending}
-                  aria-label="Open direct WhatsApp chat and download the order image"
+                  aria-label="Open direct WhatsApp chat, copy and download the order image"
                   className="w-full inline-flex items-center justify-center gap-2 bg-chocolate hover:bg-tangerine disabled:opacity-60 text-white font-sans font-bold text-sm py-3 px-6 rounded-full transition-colors cursor-pointer"
                 >
                   <FaWhatsapp className="w-4 h-4" />
@@ -577,7 +574,7 @@ export function WhatsAppOrderModal({ isOpen, initialItem, onClose }) {
                     className="inline-flex items-center justify-center gap-1.5 bg-[#F6F4F2] hover:bg-cream text-chocolate font-sans font-bold text-xs py-2.5 px-3 rounded-full transition-colors cursor-pointer"
                   >
                     <FiClipboard className="w-3.5 h-3.5" />
-                    COPY TEXT
+                    COPY IMAGE
                   </button>
                   <a
                     href={BRAND.links.whatsappBusiness}

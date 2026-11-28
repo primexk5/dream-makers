@@ -369,6 +369,29 @@ function copyTextWithTextarea(text) {
   return copied;
 }
 
+export async function copyImage(blob) {
+  if (
+    typeof navigator === 'undefined' ||
+    !navigator.clipboard?.write ||
+    typeof ClipboardItem === 'undefined'
+  ) {
+    return false;
+  }
+
+  try {
+    const imageBlob = await toImageBlob(blob);
+    const pngBlob =
+      imageBlob.type === 'image/png'
+        ? imageBlob
+        : new Blob([imageBlob], { type: 'image/png' });
+
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngBlob })]);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export async function copyText(text) {
   if (navigator.clipboard?.writeText) {
     try {
