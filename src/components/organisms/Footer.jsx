@@ -138,7 +138,7 @@ export function Footer({ onNavigate, onOpenCookieSettings }) {
         </div>
 
         <div className="border-t border-cream/15 mt-4 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-semibold text-cream/60">
-          <p>© {new Date().getFullYear()} {BRAND.name}. Crafted with love, made to celebrate.</p>
+          <p>© {new Date().getFullYear()} {BRAND.name}. Crafted fresh, made to celebrate.</p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"

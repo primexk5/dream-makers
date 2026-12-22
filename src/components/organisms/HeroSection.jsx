@@ -14,7 +14,7 @@ import { EASE, fadeUp, stagger } from '../../animation';
 const HERO_SPOTLIGHTS = {
   cakes: {
     page: 'cakes',
-    caption: 'Made with love and finest ingredients, our signature cakes turn every milestone into lasting memories.',
+    caption: 'Made with the finest ingredients, our signature cakes turn every milestone into lasting memories.',
   },
   pastries: {
     page: 'pastries',
@@ -184,7 +184,7 @@ export function HeroSection({ onNavigate, onOpenOrderModal }) {
               </AnimatePresence>
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-chocolate/85 via-chocolate/35 to-transparent px-5 pb-5 pt-14">
                 <p className="font-display text-lg leading-tight text-white uppercase">
-                  Crafted with love,
+                  Crafted fresh,
                   <br />
                   made to celebrate
                 </p>
@@ -203,7 +203,7 @@ export function HeroSection({ onNavigate, onOpenOrderModal }) {
               className="rounded-full border border-white/25 bg-chocolate/45 px-4 py-2 text-center backdrop-blur-md lg:hidden"
             >
               <p className="font-display text-sm leading-tight text-white uppercase sm:text-base">
-                Crafted with love, made to celebrate
+                Crafted fresh, made to celebrate
               </p>
             </motion.div>
 
