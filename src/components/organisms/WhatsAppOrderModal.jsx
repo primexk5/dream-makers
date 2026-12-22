@@ -61,6 +61,7 @@ function FieldError({ id, message }) {
 export function WhatsAppOrderModal({ isOpen, initialItem, onClose }) {
   const [category, setCategory] = useState(() => getInitialCategory(initialItem));
   const [itemName, setItemName] = useState(() => initialItem?.name || '');
+  const [itemPrice, setItemPrice] = useState(() => initialItem?.price || '');
   const [customerName, setCustomerName] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
   const [pickupDate, setPickupDate] = useState('');
@@ -102,10 +103,12 @@ export function WhatsAppOrderModal({ isOpen, initialItem, onClose }) {
     setNotes('');
     setPhoneIndex(0);
     setItemName('');
+    setItemPrice('');
     setCategory('Custom Cake');
 
     if (initialItem?.name) {
       setItemName(initialItem.name);
+      setItemPrice(initialItem.price || '');
       setCategory(getInitialCategory(initialItem));
     }
   }, [isOpen, initialItem]);
@@ -122,6 +125,7 @@ export function WhatsAppOrderModal({ isOpen, initialItem, onClose }) {
 
   const order = {
     ...formValues,
+    price: itemPrice,
     customerName: customerName || 'Not provided',
     customerPhone: customerPhone || 'Not provided',
     pickupDate: pickupDate || 'To be confirmed',
@@ -425,6 +429,12 @@ export function WhatsAppOrderModal({ isOpen, initialItem, onClose }) {
                     className={inputClass('itemName')}
                   />
                   <FieldError id="order-item-error" message={errors.itemName} />
+                  {itemPrice && !errors.itemName && (
+                    <span className="inline-flex items-center gap-1.5 font-sans font-bold text-[11px] text-tangerine">
+                      <FiTag className="h-3.5 w-3.5 shrink-0 stroke-[2.5]" />
+                      Listed price: {itemPrice}
+                    </span>
+                  )}
                 </div>
 
                 <div className="flex flex-col gap-1.5">

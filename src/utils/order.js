@@ -15,6 +15,7 @@ function formatDate(value) {
 export function buildOrderMessage(order = {}) {
   const category = String(order.category || 'Custom Cake').trim();
   const itemName = String(order.itemName || '').trim();
+  const price = String(order.price || '').trim();
   const customerName = String(order.customerName || '').trim();
   const customerPhone = String(order.customerPhone || '').trim();
   const pickupDate = formatDate(order.pickupDate);
@@ -44,6 +45,7 @@ export function buildOrderMessage(order = {}) {
   const detailLines = [
     `• *Category:* ${category}`,
     `• *Item:* ${itemName || 'Please help me choose'}`,
+    price ? `• *Price:* ${price}` : '',
     pickupDate ? `• *Pickup Date:* ${pickupDate}` : '',
     eventDate ? `• *Event Date:* ${eventDate}` : '',
     notes ? `• *Notes:* ${notes}` : '',
@@ -76,6 +78,7 @@ export function buildProductOrderMessage(item = {}) {
   return buildOrderMessage({
     category: item.category || 'Custom Cake',
     itemName: item.name,
+    price: item.price,
     notes: item.serves ? `Size / serves: ${item.serves}` : '',
   });
 }
@@ -271,6 +274,7 @@ export async function createOrderImage(order = {}) {
   let rowY = 500;
   rowY = drawRow(ctx, 'Category', order.category, rowY) + 54;
   rowY = drawRow(ctx, 'Item', order.itemName, rowY, { maxLines: 2 }) + 54;
+  if (order.price) rowY = drawRow(ctx, 'Price', order.price, rowY) + 54;
   rowY = drawRow(ctx, 'Name', order.customerName, rowY) + 54;
   rowY = drawRow(ctx, 'Phone', order.customerPhone, rowY) + 54;
   rowY = drawRow(ctx, 'Pickup Date', pickupDate, rowY) + 54;

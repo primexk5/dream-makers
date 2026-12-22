@@ -91,12 +91,14 @@ export const PAST_WORKS_IMAGES = [
 ];
 
 const PRODUCT_IMAGE_BY_ID = {
-  'luxury-wedding-cakes': CAKE_IMAGES[0],
-  'signature-fruit-cake': CAKE_IMAGES[2],
-  'velvet-red-cake': CAKE_IMAGES[1],
-  'decadent-chocolate-cake': CAKE_IMAGES[3],
-  'strawberry-vanilla-delight': CAKE_IMAGES[4],
-  'sculpted-themed-cakes': CAKE_IMAGES[5],
+  'royal-red-gold-celebration-cake': asset('cakes/cake-royal-200k.jpg'),
+  'golden-70th-birthday-cake': asset('cakes/cake-gold-70th-80k.jpg'),
+  'tuxedo-birthday-cake': asset('cakes/cake-tuxedo-45k.jpg'),
+  'floral-ruffle-birthday-cake': asset('cakes/cake-floral-30k.jpg'),
+  'purple-rosette-birthday-cake': asset('cakes/cake-purple-15k.jpg'),
+  'teal-rosette-birthday-cake': asset('cakes/cake-teal-15k.jpg'),
+  'pink-ombre-birthday-cake': asset('cakes/cake-pink-15k.jpg'),
+  'blue-drip-birthday-cake': asset('cakes/cake-blue-drip-15k.jpg'),
   'golden-crust-meat-pies': PASTRY_IMAGES[3],
   'doughnuts-cinnamon-rolls': PASTRY_IMAGES[0],
   'chinchin-puff-bonse': PASTRY_IMAGES[2],

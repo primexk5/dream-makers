@@ -1,6 +1,7 @@
 export { SectionHeader } from './SectionHeader';
 export { CategoryCard } from './CategoryCard';
 export { ProductCard } from './ProductCard';
+export { ImageLightbox } from './ImageLightbox';
 export { EssenceCard } from './EssenceCard';
 export { ContactInfoBlock } from './ContactInfoBlock';
 export { NavLink } from './NavLink';

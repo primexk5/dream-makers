@@ -11,7 +11,7 @@ export function CatalogPage({ config, onOpenOrderModal }) {
           items={config.items}
           filterBy="subCategory"
           allLabel="All Items"
-          pageSize={6}
+          pageSize={9}
           onOrderClick={onOpenOrderModal}
         />
       </ScrollReveal>

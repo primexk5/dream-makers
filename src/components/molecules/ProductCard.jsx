@@ -1,8 +1,11 @@
+import { useState } from 'react';
 import { motion } from 'motion/react';
+import { FiMaximize2 } from 'react-icons/fi';
 import { buildWhatsAppUrl } from '../../tokens/brand';
 import { buildProductOrderMessage } from '../../utils/order';
 import { getProductImage } from '../../data/images';
 import { fadeUp, hoverLift } from '../../animation';
+import { ImageLightbox } from './ImageLightbox';
 
 function getCtaLabel(item) {
   if (item.ctaLabel) return item.ctaLabel;
@@ -13,6 +16,8 @@ function getCtaLabel(item) {
 }
 
 export function ProductCard({ item, onOrderClick }) {
+  const [isImageOpen, setIsImageOpen] = useState(false);
+  const imageSrc = getProductImage(item);
   const ctaLabel = getCtaLabel(item);
   const isTraining = String(item.category || '').toLowerCase() === 'training';
   const whatsappHref = buildWhatsAppUrl(
@@ -42,12 +47,24 @@ export function ProductCard({ item, onOrderClick }) {
         </div>
 
         <div className="flex-1 flex items-center justify-center py-1">
-          <img
-            src={getProductImage(item)}
-            alt={item.name}
-            loading="lazy"
-            className="h-40 w-full rounded-xl object-cover"
-          />
+          <button
+            type="button"
+            onClick={() => setIsImageOpen(true)}
+            aria-label={`View full image of ${item.name}`}
+            className="group/img relative block w-full cursor-zoom-in rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tangerine"
+          >
+            <img
+              src={imageSrc}
+              alt={item.name}
+              loading="lazy"
+              className={`h-40 w-full rounded-xl object-cover transition-[filter] duration-150 group-hover/img:brightness-95 ${
+                item.imagePosition === 'top' ? 'object-top' : 'object-center'
+              }`}
+            />
+            <span className="pointer-events-none absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-chocolate/75 text-white opacity-80 shadow-sm transition-opacity duration-150 group-hover/img:opacity-100 sm:opacity-0">
+              <FiMaximize2 className="h-3.5 w-3.5" />
+            </span>
+          </button>
         </div>
 
         {/* Centered action pill button inside bottom of card */}
@@ -86,6 +103,14 @@ export function ProductCard({ item, onOrderClick }) {
           {item.description}
         </p>
       </div>
+
+      <ImageLightbox
+        imageSrc={imageSrc}
+        title={item.name}
+        subtitle={item.price || item.serves}
+        isOpen={isImageOpen}
+        onClose={() => setIsImageOpen(false)}
+      />
     </motion.article>
   );
 }
