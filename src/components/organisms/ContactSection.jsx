@@ -1,4 +1,4 @@
-import { FiMail, FiMapPin, FiPhone } from 'react-icons/fi';
+import { FiExternalLink, FiMail, FiMapPin, FiPhone } from 'react-icons/fi';
 import { FaFacebookF, FaInstagram, FaQrcode, FaWhatsapp } from 'react-icons/fa6';
 import { motion } from 'motion/react';
 import { Logo } from '../atoms';
@@ -7,6 +7,12 @@ import { buildQuickOrderMessage } from '../../utils/order';
 import { viewportOnce } from '../../animation';
 
 export function ContactSection({ onOpenOrderModal }) {
+  const mapQuery = encodeURIComponent(
+    `Dreammakers Villa, ${BRAND.addressLines.join(' ')}`
+  );
+  const mapEmbedUrl = `https://www.google.com/maps?q=${mapQuery}&z=16&output=embed`;
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${mapQuery}`;
+
   return (
     <section className="w-full bg-cream py-14 sm:py-20">
       <div className="w-full max-w-6xl mx-auto px-4 sm:px-8">
@@ -132,6 +138,52 @@ export function ContactSection({ onOpenOrderModal }) {
                 Facebook
               </a>
             </div>
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={viewportOnce}
+          transition={{ duration: 0.6, ease: 'easeOut' }}
+          className="mt-6 grid gap-5 rounded-3xl bg-white p-5 sm:mt-8 sm:gap-6 sm:p-8 lg:grid-cols-[0.85fr_1.6fr] lg:items-stretch"
+        >
+          <div className="flex flex-col justify-center gap-3 lg:pr-4">
+            <p className="inline-flex items-center gap-1.5 font-sans text-xs font-bold uppercase tracking-widest text-tangerine">
+              <FiMapPin className="h-3.5 w-3.5" />
+              Find Us
+            </p>
+            <h2 className="font-display text-[1.35rem] tracking-tight text-chocolate sm:text-3xl">
+              Visit us at Kalwa Shopping Complex
+            </h2>
+            <div className="font-sans text-sm font-semibold leading-relaxed text-chocolate/75">
+              {BRAND.addressLines.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </div>
+            <p className="font-sans text-xs font-semibold leading-relaxed text-chocolate/60">
+              Pickup orders are prepared fresh in Jos. Message us on WhatsApp before you visit.
+            </p>
+            <a
+              href={directionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 inline-flex w-fit items-center justify-center gap-2 rounded-full bg-chocolate px-5 py-3 font-sans text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-tangerine"
+            >
+              Get Directions
+              <FiExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </div>
+
+          <div className="h-72 overflow-hidden rounded-2xl border border-chocolate/10 bg-cream sm:h-80 lg:h-auto lg:min-h-[320px]">
+            <iframe
+              title="Google Map showing Dreammakers Villa at Kalwa Shopping Complex, Jos"
+              src={mapEmbedUrl}
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+              className="h-full w-full border-0"
+            />
           </div>
         </motion.div>
       </div>
