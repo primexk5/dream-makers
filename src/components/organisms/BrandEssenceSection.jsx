@@ -88,7 +88,7 @@ export function BrandEssenceSection() {
           </div>
           <div className="md:col-span-7 flex flex-col gap-3">
             <Heading as="h3" size="h3" color="tangerine">
-              MADE WITH LOVE, BAKED WITH PERFECTION.
+              CRAFTED WITH LOVE. MADE TO CELEBRATE.
             </Heading>
             <Text variant="lead">
               Celebrate life&apos;s sweet moments with cakes that leave lasting memories.

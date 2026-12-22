@@ -184,9 +184,9 @@ export function HeroSection({ onNavigate, onOpenOrderModal }) {
               </AnimatePresence>
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-chocolate/85 via-chocolate/35 to-transparent px-5 pb-5 pt-14">
                 <p className="font-display text-lg leading-tight text-white uppercase">
-                  Made with love,
+                  Crafted with love,
                   <br />
-                  baked with perfection
+                  made to celebrate
                 </p>
               </div>
             </motion.div>
@@ -203,7 +203,7 @@ export function HeroSection({ onNavigate, onOpenOrderModal }) {
               className="rounded-full border border-white/25 bg-chocolate/45 px-4 py-2 text-center backdrop-blur-md lg:hidden"
             >
               <p className="font-display text-sm leading-tight text-white uppercase sm:text-base">
-                Made with love, baked with perfection
+                Crafted with love, made to celebrate
               </p>
             </motion.div>
 

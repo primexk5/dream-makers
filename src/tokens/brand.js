@@ -6,7 +6,7 @@ export const BRAND = {
   displayTitle: 'DREAMMAKERS VILLA',
   domainMark: 'DREAMMAKERS',
   subtitle: 'Cakes & Events',
-  tagline: 'Made with love, baked with perfection.',
+  tagline: 'Crafted with love, made to celebrate.',
   announcement: 'Fresh cakes, pastries & party trays daily — order on WhatsApp for pickup in Jos',
   overview:
     'A multi-service creative enterprise specialising in cake artistry, confectionery, culinary production, event services and professional skills development.',

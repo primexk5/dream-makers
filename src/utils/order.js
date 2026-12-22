@@ -301,7 +301,7 @@ export async function createOrderImage(order = {}) {
 
   ctx.font = '600 20px Inter, Arial, sans-serif';
   ctx.fillStyle = COLORS.tangerine;
-  ctx.fillText('Made with love, baked with perfection.', 100, footerY + 160);
+  ctx.fillText('Crafted with love, made to celebrate.', 100, footerY + 160);
 
   return new Promise((resolve, reject) => {
     canvas.toBlob((blob) => {
