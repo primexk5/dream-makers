@@ -2,6 +2,7 @@ export { AnnouncementBar } from './AnnouncementBar';
 export { CookieConsentCard } from './CookieConsentCard';
 export { Navbar } from './Navbar';
 export { OwnerStorySection } from './OwnerStorySection';
+export { VideoShowcaseSection } from './VideoShowcaseSection';
 export { HeroSection } from './HeroSection';
 export { CategoryShowcase } from './CategoryShowcase';
 export { BrandEssenceSection } from './BrandEssenceSection';

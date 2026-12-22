@@ -5,6 +5,7 @@ import {
   HeroSection,
   MenuCatalogSection,
   OwnerStorySection,
+  VideoShowcaseSection,
 } from '../components/organisms';
 import { ALL_MENU_ITEMS } from '../data/catalog';
 
@@ -14,6 +15,13 @@ export function HomePage({ onNavigate, onOpenOrderModal }) {
       <HeroSection onNavigate={onNavigate} onOpenOrderModal={onOpenOrderModal} />
 
       <OwnerStorySection />
+
+      <ScrollReveal>
+        <VideoShowcaseSection
+          onNavigate={onNavigate}
+          onOpenOrderModal={onOpenOrderModal}
+        />
+      </ScrollReveal>
 
       <ScrollReveal>
         <BrandEssenceSection />
