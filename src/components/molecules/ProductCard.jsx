@@ -57,9 +57,13 @@ export function ProductCard({ item, onOrderClick }) {
               src={imageSrc}
               alt={item.name}
               loading="lazy"
-              className={`h-40 w-full rounded-xl object-cover transition-[filter] duration-150 group-hover/img:brightness-95 ${
-                item.imagePosition === 'top' ? 'object-top' : 'object-center'
-              }`}
+              style={{
+                objectPosition:
+                  item.imagePosition === 'top'
+                    ? 'center top'
+                    : item.imagePosition || 'center',
+              }}
+              className="h-40 w-full rounded-xl object-cover transition-[filter] duration-150 group-hover/img:brightness-95"
             />
             <span className="pointer-events-none absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-chocolate/75 text-white opacity-80 shadow-sm transition-opacity duration-150 group-hover/img:opacity-100 sm:opacity-0">
               <FiMaximize2 className="h-3.5 w-3.5" />
