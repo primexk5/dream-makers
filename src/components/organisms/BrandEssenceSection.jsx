@@ -1,8 +1,15 @@
 import { motion } from 'motion/react';
+import { FiEye, FiTarget } from 'react-icons/fi';
 import { ESSENCE_PILLARS } from '../../data/catalog';
+import { BRAND } from '../../tokens/brand';
 import { CardSurface, Heading, Logo, Text } from '../atoms';
 import { EssenceCard, SectionHeader } from '../molecules';
-import { stagger, viewportOnce } from '../../animation';
+import { fadeUp, stagger, viewportOnce } from '../../animation';
+
+const VISION_MISSION = [
+  { icon: FiEye, label: 'Our Vision', text: BRAND.vision },
+  { icon: FiTarget, label: 'Our Mission', text: BRAND.mission },
+];
 
 export function BrandEssenceSection() {
   return (
@@ -14,6 +21,16 @@ export function BrandEssenceSection() {
         subtitle="Who DreammakersVilla is and how we welcome every celebration in Jos."
       />
 
+      <motion.p
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={viewportOnce}
+        transition={{ duration: 0.55, ease: 'easeOut' }}
+        className="mx-auto mt-5 max-w-4xl text-center font-sans text-sm font-semibold leading-relaxed text-chocolate/80 sm:text-base"
+      >
+        {BRAND.about}
+      </motion.p>
+
       <motion.div
         variants={stagger}
         initial="hidden"
@@ -23,6 +40,34 @@ export function BrandEssenceSection() {
       >
         {ESSENCE_PILLARS.map((pillar) => (
           <EssenceCard key={pillar.title} pillar={pillar} />
+        ))}
+      </motion.div>
+
+      <motion.div
+        variants={stagger}
+        initial="hidden"
+        whileInView="show"
+        viewport={viewportOnce}
+        className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2"
+      >
+        {VISION_MISSION.map(({ icon: Icon, label, text }) => (
+          <motion.div
+            key={label}
+            variants={fadeUp}
+            className="rounded-2xl border border-chocolate/10 bg-cream p-5 sm:p-6"
+          >
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-tangerine/10 text-tangerine">
+                <Icon className="h-4 w-4" />
+              </span>
+              <h3 className="font-display text-sm uppercase tracking-wide text-chocolate sm:text-base">
+                {label}
+              </h3>
+            </div>
+            <p className="mt-3 font-sans text-sm font-semibold leading-relaxed text-chocolate/80">
+              {text}
+            </p>
+          </motion.div>
         ))}
       </motion.div>
 

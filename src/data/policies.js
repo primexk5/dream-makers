@@ -7,7 +7,7 @@ export const POLICY_SECTIONS = [
       'We collect only the details needed to prepare your order, such as your name, phone number, delivery address and order notes.',
       'Your details are used for order confirmation, production, delivery and customer support — never sold.',
       'Service providers receive only the information needed to complete a delivery or payment you requested.',
-      'You can ask us to correct or remove your details by emailing dreammakersvilla74@gmail.com.',
+      'You can ask us to correct or remove your details by emailing dreammakersvilla74@gmail.com or by sending us a DM.',
     ],
   },
   {
@@ -26,7 +26,7 @@ export const POLICY_SECTIONS = [
     title: 'Terms & Conditions',
     summary: 'The basics for a smooth order from enquiry to pickup.',
     points: [
-      'An order is confirmed only after we agree the item, size, quantity, date, pickup or delivery details and price.',
+      'An order is confirmed only after we agree the item, size, quantity, date, pickup or delivery details, price and financial commitment made.',
       'Custom designs may vary slightly because ingredients, colours and finishing materials depend on availability.',
       'Please review confirmations carefully and send corrections as early as possible, especially for names, dates and delivery addresses.',
       'We may decline requests that are unsafe, unlawful, or outside what we can reasonably produce and deliver.',
@@ -38,7 +38,7 @@ export const POLICY_SECTIONS = [
     summary: 'How and when payment is taken.',
     points: [
       'All prices are quoted in Naira and confirmed before production begins.',
-      'A deposit may be required for custom cakes, bulk orders and event bookings to secure your date.',
+      'A 70% deposit is required for every order to secure your date.',
       'Accepted payment options are confirmed on WhatsApp; bank transfer and cash are commonly used unless otherwise agreed.',
       'Please do not pay until you have received an order confirmation from Dreammakers Villa, and keep your payment receipt for reference.',
     ],

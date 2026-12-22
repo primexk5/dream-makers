@@ -10,6 +10,12 @@ export const BRAND = {
   announcement: 'Fresh cakes, pastries & party trays daily — order on WhatsApp for pickup in Jos',
   overview:
     'A multi-service creative enterprise specialising in cake artistry, confectionery, culinary production, event services and professional skills development.',
+  about:
+    'Dreammakers Villa Cakes & Events is a creative culinary and event brand dedicated to crafting memorable experiences through exquisite cakes, bespoke catering, event management, and professional training. Established with a passion for excellence and a deep sense of purpose, the company operates as a one-stop hub for celebrations, offering both product and service lines that combine creativity, precision, and elegance.',
+  vision:
+    'To be a globally recognized culinary and event brand distinguished for excellence, innovation, and life-changing impact — transforming celebrations and lives through creativity, mentorship, and world-class service delivery.',
+  mission:
+    'To deliver exceptional products and services that inspire joy, empower individuals through mentorship, and create memorable experiences that exceed expectations.',
   heroSubline:
     'Combining craftsmanship, creativity and attention to detail to turn every celebration into a lasting memory.',
   locationShort: 'Kalwa Shopping Complex, Jos',
