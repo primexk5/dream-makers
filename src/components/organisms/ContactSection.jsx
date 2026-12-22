@@ -8,10 +8,11 @@ import { viewportOnce } from '../../animation';
 
 export function ContactSection({ onOpenOrderModal }) {
   const mapQuery = encodeURIComponent(
-    `Dreammakers Villa, ${BRAND.addressLines.join(' ')}`
+    'Kalwa Shopping Complex, Yakubu Gowon Way, Jos 930103, Plateau, Nigeria'
   );
-  const mapEmbedUrl = `https://www.google.com/maps?q=${mapQuery}&z=16&output=embed`;
-  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${mapQuery}`;
+  const mapEmbedUrl = `https://www.google.com/maps?q=${mapQuery}&z=17&output=embed`;
+  const directionsUrl =
+    'https://www.google.com/maps/dir/?api=1&destination=9.8481486,8.8674202';
 
   return (
     <section className="w-full bg-cream py-14 sm:py-20">
