@@ -12,11 +12,13 @@ import { SHOWCASE_VIDEOS } from '../../data/videos';
 import { EASE, fadeUp, stagger, viewportOnce } from '../../animation';
 
 const HIGHLIGHTS = ['Event catering', 'Party trays', 'Jos & beyond'];
+const MOBILE_VIDEO_QUERY = '(max-width: 639px)';
 
 export function VideoShowcaseSection({ onNavigate, onOpenOrderModal }) {
   const [activeId, setActiveId] = useState(SHOWCASE_VIDEOS[0].id);
   const [isMuted, setIsMuted] = useState(true);
   const videoRef = useRef(null);
+  const playerRef = useRef(null);
   const stripRef = useRef(null);
 
   const activeVideo =
@@ -47,9 +49,24 @@ export function VideoShowcaseSection({ onNavigate, onOpenOrderModal }) {
   }, [activeId]);
 
   const selectVideo = (id) => {
-    if (id === activeId) return;
-    setIsMuted(true);
-    setActiveId(id);
+    if (id !== activeId) {
+      setIsMuted(true);
+      setActiveId(id);
+    }
+
+    // On mobile the video sits above the thumbnail strip, so bring it back
+    // into view after choosing a clip.
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia(MOBILE_VIDEO_QUERY).matches
+    ) {
+      window.setTimeout(() => {
+        const player = playerRef.current;
+        if (!player) return;
+        const top = player.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      }, 80);
+    }
   };
 
   const toggleSound = async () => {
@@ -162,7 +179,10 @@ export function VideoShowcaseSection({ onNavigate, onOpenOrderModal }) {
             transition={{ duration: 0.6, ease: EASE }}
             className="order-1 mx-auto w-full max-w-[300px] sm:max-w-[330px] lg:order-2"
           >
-            <div className="relative aspect-[9/16] overflow-hidden rounded-[2rem] border border-white/15 bg-black shadow-2xl">
+            <div
+              ref={playerRef}
+              className="relative aspect-[9/16] overflow-hidden rounded-[2rem] border border-white/15 bg-black shadow-2xl"
+            >
               <video
                 key={activeVideo.id}
                 ref={videoRef}
