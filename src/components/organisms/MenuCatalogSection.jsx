@@ -115,6 +115,7 @@ export function MenuCatalogSection({
             variants={stagger}
             initial="hidden"
             whileInView="show"
+            animate={isMobile ? 'show' : undefined}
             exit={{ opacity: 0, y: -12 }}
             viewport={viewportOnce}
             className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-7 mt-7 sm:mt-10"
