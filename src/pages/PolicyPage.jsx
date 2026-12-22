@@ -33,7 +33,7 @@ export function PolicyPage() {
         <div className="mt-10 grid gap-8 lg:grid-cols-[240px_1fr] lg:gap-10">
           <nav
             aria-label="Policy sections"
-            className="flex flex-row gap-2 overflow-x-auto pb-2 no-scrollbar lg:sticky lg:top-28 lg:flex-col lg:self-start lg:overflow-visible lg:pb-0"
+            className="flex flex-row gap-2 overflow-x-auto pb-2 no-scrollbar lg:sticky lg:top-36 lg:z-10 lg:flex-col lg:self-start lg:overflow-visible lg:pb-0"
           >
             {POLICY_SECTIONS.map((section) => {
               const Icon = ICONS[section.id];
@@ -65,7 +65,7 @@ export function PolicyPage() {
                   key={section.id}
                   id={section.id}
                   variants={fadeUp}
-                  className="scroll-mt-28 rounded-2xl border border-chocolate/10 bg-surface p-6 soft-shadow sm:p-8"
+                  className="scroll-mt-36 rounded-2xl border border-chocolate/10 bg-surface p-6 soft-shadow sm:p-8"
                 >
                   <div className="flex items-start gap-3">
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sunshine/30 text-chocolate">
