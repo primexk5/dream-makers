@@ -97,11 +97,8 @@ export function VideoShowcaseSection({ onNavigate, onOpenOrderModal }) {
     <section className="relative isolate overflow-hidden bg-chocolate px-5 py-16 text-cream sm:px-8 lg:py-24">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-tangerine/25 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-sunshine/15 blur-3xl"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[length:680px_680px] bg-center"
+        style={{ backgroundImage: "url('/images/hero-pattern-light.svg')" }}
       />
 
       <div className="relative mx-auto max-w-6xl">
