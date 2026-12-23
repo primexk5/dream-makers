@@ -81,6 +81,11 @@ export function HeroSection({ onNavigate, onOpenOrderModal }) {
         />
       </AnimatePresence>
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-chocolate/80 via-chocolate/45 to-chocolate/90 lg:hidden" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 hidden bg-[length:420px_420px] bg-center lg:block"
+        style={{ backgroundImage: "url('/images/hero-pattern.svg')" }}
+      />
 
       <div className="relative z-10 mx-auto flex min-h-[inherit] w-full max-w-6xl flex-col justify-between px-4 pb-10 pt-8 sm:px-8 sm:pb-14 sm:pt-12 lg:min-h-0 lg:pb-12 lg:pt-6">
         <motion.div
