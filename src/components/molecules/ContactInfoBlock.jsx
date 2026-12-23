@@ -1,6 +1,7 @@
 import { FiMapPin, FiPhone } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa6';
 import { Button, Heading, Text } from '../atoms';
+import { CopyButton } from './CopyButton';
 import { BRAND, buildWhatsAppUrl } from '../../tokens/brand';
 import { buildQuickOrderMessage } from '../../utils/order';
 
@@ -21,6 +22,10 @@ export function ContactInfoBlock({ onOpenOrderModal }) {
               >
                 {phone.display}
               </a>
+              <CopyButton
+                value={phone.display}
+                label={`Copy phone number ${phone.display}`}
+              />
               <a
                 href={buildWhatsAppUrl(buildQuickOrderMessage(), index)}
                 target="_blank"

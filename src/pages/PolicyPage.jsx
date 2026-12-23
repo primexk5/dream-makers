@@ -1,6 +1,7 @@
 import { FiCheck, FiCreditCard, FiFileText, FiMail, FiPhone, FiRefreshCw, FiShield } from 'react-icons/fi';
 import { motion } from 'motion/react';
 import { Heading, Text } from '../components/atoms';
+import { CopyButton } from '../components/molecules';
 import { POLICY_SECTIONS } from '../data/policies';
 import { BRAND } from '../tokens/brand';
 import { EASE, fadeUp, stagger, viewportOnce } from '../animation';
@@ -114,20 +115,32 @@ export function PolicyPage() {
             We are happy to clarify anything before you place an order.
           </Text>
           <div className="mt-4 flex flex-wrap gap-3">
-            <a
-              href={`mailto:${BRAND.email}`}
-              className="inline-flex items-center gap-2 rounded-full border border-chocolate/20 bg-white px-4 py-2.5 font-sans text-xs font-bold text-chocolate hover:border-tangerine hover:text-tangerine"
-            >
-              <FiMail className="h-4 w-4" />
-              {BRAND.email}
-            </a>
-            <a
-              href={`tel:${BRAND.phones[0].tel}`}
-              className="inline-flex items-center gap-2 rounded-full border border-chocolate/20 bg-white px-4 py-2.5 font-sans text-xs font-bold text-chocolate hover:border-tangerine hover:text-tangerine"
-            >
-              <FiPhone className="h-4 w-4" />
-              {BRAND.phones[0].display}
-            </a>
+            <span className="inline-flex items-center gap-1.5">
+              <a
+                href={`mailto:${BRAND.email}`}
+                className="inline-flex items-center gap-2 rounded-full border border-chocolate/20 bg-white px-4 py-2.5 font-sans text-xs font-bold text-chocolate hover:border-tangerine hover:text-tangerine"
+              >
+                <FiMail className="h-4 w-4" />
+                {BRAND.email}
+              </a>
+              <CopyButton
+                value={BRAND.email}
+                label={`Copy email ${BRAND.email}`}
+              />
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <a
+                href={`tel:${BRAND.phones[0].tel}`}
+                className="inline-flex items-center gap-2 rounded-full border border-chocolate/20 bg-white px-4 py-2.5 font-sans text-xs font-bold text-chocolate hover:border-tangerine hover:text-tangerine"
+              >
+                <FiPhone className="h-4 w-4" />
+                {BRAND.phones[0].display}
+              </a>
+              <CopyButton
+                value={BRAND.phones[0].display}
+                label={`Copy phone number ${BRAND.phones[0].display}`}
+              />
+            </span>
           </div>
         </motion.div>
       </div>

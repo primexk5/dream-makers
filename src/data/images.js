@@ -9,7 +9,7 @@ const CAKE_IMAGES = [
   asset('cakes/cake-teal-15k.jpg'),
   asset('cakes/cake-pink-15k.jpg'),
   asset('cakes/cake-blue-drip-15k.jpg'),
-  asset('cakes/cake-blush-floral.jpg'),
+  asset('cakes/cake-white-floral.jpg'),
 ];
 
 const PASTRY_IMAGES = [
@@ -21,7 +21,7 @@ const PASTRY_IMAGES = [
   asset('pastries/bread-loaf.jpg'),
   asset('pastries/bread-rolls.jpg'),
   asset('pastries/cookies.jpg'),
-  asset('pastries/meat-pie-closeup.jpg'),
+  asset('pastries/masa.jpg'),
   asset('pastries/meat-pies-pack.jpg'),
   asset('pastries/small-chops-trays.jpg'),
   asset('pastries/doughnuts-pack.jpg'),
@@ -105,9 +105,10 @@ export const PAST_WORKS_IMAGES = [
   { src: CAKE_IMAGES[0], title: 'Royal Red & Gold Celebration Cake', tag: 'Cakes' },
   { src: CAKE_IMAGES[1], title: 'Golden 70th Birthday Cake', tag: 'Cakes' },
   { src: CAKE_IMAGES[5], title: 'Teal Rosette Birthday Cake', tag: 'Cakes' },
-  { src: CAKE_IMAGES[8], title: 'Blush Floral Celebration Cake', tag: 'Cakes' },
+  { src: CAKE_IMAGES[8], title: 'White Floral Celebration Cake', tag: 'Cakes' },
   { src: asset('training/graduation-group.jpg'), title: 'Training Graduation Day', tag: 'Training' },
-  { src: PASTRY_IMAGES[8], title: 'Golden Meat Pie', tag: 'Pastries' },
+  { src: PASTRY_IMAGES[0], title: 'Golden Meat Pies', tag: 'Pastries' },
+  { src: PASTRY_IMAGES[8], title: 'Masa', tag: 'Pastries' },
   { src: PASTRY_IMAGES[2], title: 'Small Chops Platter', tag: 'Small Chops' },
   { src: PASTRY_IMAGES[1], title: 'Fresh Ring Doughnuts', tag: 'Pastries' },
   { src: PASTRY_IMAGES[5], title: 'Fresh Baked Bread', tag: 'Pastries' },
@@ -125,7 +126,7 @@ export const PAST_WORKS_IMAGES = [
 
 const PRODUCT_IMAGE_BY_ID = {
   'royal-red-gold-celebration-cake': CAKE_IMAGES[0],
-  'blush-floral-celebration-cake': CAKE_IMAGES[8],
+  'white-floral-celebration-cake': CAKE_IMAGES[8],
   'golden-70th-birthday-cake': CAKE_IMAGES[1],
   'tuxedo-birthday-cake': CAKE_IMAGES[2],
   'floral-ruffle-birthday-cake': CAKE_IMAGES[3],
@@ -185,7 +186,7 @@ export const CATEGORY_GALLERIES = {
   ],
   pastries: [
     { src: asset('pastries/meat-pies.jpg'), title: 'Golden Meat Pies' },
-    { src: asset('pastries/meat-pie-closeup.jpg'), title: 'Meat Pie Close-Up' },
+    { src: asset('pastries/masa.jpg'), title: 'Masa' },
     { src: asset('pastries/meat-pies-pack.jpg'), title: 'Meat Pies Pack' },
     { src: asset('pastries/samosa-platter.jpg'), title: 'Samosa Platter' },
     { src: asset('pastries/spring-rolls.jpg'), title: 'Spring Rolls' },

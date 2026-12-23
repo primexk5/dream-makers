@@ -2,6 +2,7 @@ import { FiExternalLink, FiMail, FiMapPin, FiPhone } from 'react-icons/fi';
 import { FaFacebookF, FaInstagram, FaQrcode, FaWhatsapp } from 'react-icons/fa6';
 import { motion } from 'motion/react';
 import { Logo } from '../atoms';
+import { CopyButton } from '../molecules';
 import { BRAND, buildWhatsAppUrl } from '../../tokens/brand';
 import { buildQuickOrderMessage } from '../../utils/order';
 import { viewportOnce } from '../../animation';
@@ -47,13 +48,17 @@ export function ContactSection({ onOpenOrderModal }) {
                   Call or WhatsApp
                 </p>
                 {BRAND.phones.map((phone, idx) => (
-                  <div key={phone.display} className="flex items-center gap-3">
+                  <div key={phone.display} className="flex flex-wrap items-center gap-2">
                     <a
                       href={`tel:${phone.tel}`}
                       className="font-sans font-bold text-base sm:text-lg text-chocolate hover:text-tangerine transition-colors"
                     >
                       {phone.display}
                     </a>
+                    <CopyButton
+                      value={phone.display}
+                      label={`Copy phone number ${phone.display}`}
+                    />
                     <a
                       href={buildWhatsAppUrl(buildQuickOrderMessage(), idx)}
                       target="_blank"
@@ -65,13 +70,19 @@ export function ContactSection({ onOpenOrderModal }) {
                     </a>
                   </div>
                 ))}
-                <a
-                  href={`mailto:${BRAND.email}`}
-                  className="inline-flex items-center gap-1.5 font-sans font-bold text-xs sm:text-sm text-chocolate/80 hover:text-tangerine transition-colors pt-1"
-                >
-                  <FiMail className="w-3.5 h-3.5 text-tangerine" />
-                  {BRAND.email}
-                </a>
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <a
+                    href={`mailto:${BRAND.email}`}
+                    className="inline-flex items-center gap-1.5 font-sans font-bold text-xs sm:text-sm text-chocolate/80 hover:text-tangerine transition-colors"
+                  >
+                    <FiMail className="w-3.5 h-3.5 text-tangerine" />
+                    {BRAND.email}
+                  </a>
+                  <CopyButton
+                    value={BRAND.email}
+                    label={`Copy email ${BRAND.email}`}
+                  />
+                </div>
               </div>
 
               <div className="flex flex-col gap-2">

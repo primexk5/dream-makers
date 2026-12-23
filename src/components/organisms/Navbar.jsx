@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { FiChevronDown, FiChevronsRight, FiMenu, FiPhone, FiX } from 'react-icons/fi';
 import { AnimatePresence, motion } from 'motion/react';
 import { Button, Logo } from '../atoms';
+import { CopyButton } from '../molecules';
 import { CATALOG_PAGE_CONFIG } from '../../data/pages';
 import { BRAND, NAV_ITEMS } from '../../tokens/brand';
 import { EASE } from '../../animation';
@@ -78,13 +79,19 @@ export function Navbar({ currentPage, onNavigate, onOpenOrderModal }) {
           </motion.button>
 
           <div className="hidden md:flex items-center gap-4">
-            <a
-              href={`tel:${BRAND.phones[0].tel}`}
-              className="inline-flex items-center gap-2 font-sans font-bold text-xs text-chocolate/70 hover:text-tangerine transition-colors"
-            >
-              <FiPhone className="w-3.5 h-3.5 text-tangerine stroke-[2.5]" />
-              {BRAND.phones[0].display}
-            </a>
+            <div className="inline-flex items-center gap-1.5">
+              <a
+                href={`tel:${BRAND.phones[0].tel}`}
+                className="inline-flex items-center gap-2 font-sans font-bold text-xs text-chocolate/70 hover:text-tangerine transition-colors"
+              >
+                <FiPhone className="w-3.5 h-3.5 text-tangerine stroke-[2.5]" />
+                {BRAND.phones[0].display}
+              </a>
+              <CopyButton
+                value={BRAND.phones[0].display}
+                label={`Copy phone number ${BRAND.phones[0].display}`}
+              />
+            </div>
             <span className="w-px h-6 bg-chocolate/15" />
             <Button variant="tangerine" size="sm" onClick={() => onOpenOrderModal()}>
               ORDER NOW
@@ -269,13 +276,19 @@ export function Navbar({ currentPage, onNavigate, onOpenOrderModal }) {
               ))}
             </motion.div>
             <div className="mt-4 flex flex-col gap-2.5">
-              <a
-                href={`tel:${BRAND.phones[0].tel}`}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-chocolate/15 bg-white/80 px-4 font-sans font-bold text-xs text-chocolate hover:border-tangerine hover:text-tangerine transition-colors"
-              >
-                <FiPhone className="w-3.5 h-3.5 text-tangerine" />
-                Call {BRAND.phones[0].display}
-              </a>
+              <div className="flex items-center gap-2">
+                <a
+                  href={`tel:${BRAND.phones[0].tel}`}
+                  className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-chocolate/15 bg-white/80 px-4 font-sans font-bold text-xs text-chocolate hover:border-tangerine hover:text-tangerine transition-colors"
+                >
+                  <FiPhone className="w-3.5 h-3.5 text-tangerine" />
+                  Call {BRAND.phones[0].display}
+                </a>
+                <CopyButton
+                  value={BRAND.phones[0].display}
+                  label={`Copy phone number ${BRAND.phones[0].display}`}
+                />
+              </div>
               <Button
                 variant="tangerine"
                 size="lg"

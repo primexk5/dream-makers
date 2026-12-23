@@ -1,5 +1,6 @@
 import { FaFacebookF, FaInstagram, FaWhatsapp } from 'react-icons/fa6';
 import { Logo } from '../atoms';
+import { CopyButton } from '../molecules';
 import { BRAND, NAV_ITEMS } from '../../tokens/brand';
 
 const POLICY_LINKS = [
@@ -59,23 +60,36 @@ export function Footer({ onNavigate, onOpenCookieSettings }) {
                 <p key={line}>{line}</p>
               ))}
             </div>
-            <div className="flex flex-wrap gap-4 pt-1">
+            <div className="flex flex-wrap gap-x-4 gap-y-2 pt-1">
               {BRAND.phones.map((phone) => (
-                <a
-                  key={phone.display}
-                  href={`tel:${phone.tel}`}
-                  className="font-sans font-bold text-sm text-sunshine hover:underline"
-                >
-                  {phone.display}
-                </a>
+                <span key={phone.display} className="inline-flex items-center gap-1.5">
+                  <a
+                    href={`tel:${phone.tel}`}
+                    className="font-sans font-bold text-sm text-sunshine hover:underline"
+                  >
+                    {phone.display}
+                  </a>
+                  <CopyButton
+                    value={phone.display}
+                    label={`Copy phone number ${phone.display}`}
+                    tone="dark"
+                  />
+                </span>
               ))}
             </div>
-            <a
-              href={`mailto:${BRAND.email}`}
-              className="font-sans font-semibold text-xs text-cream/80 hover:text-sunshine transition-colors"
-            >
-              {BRAND.email}
-            </a>
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href={`mailto:${BRAND.email}`}
+                className="font-sans font-semibold text-xs text-cream/80 hover:text-sunshine transition-colors"
+              >
+                {BRAND.email}
+              </a>
+              <CopyButton
+                value={BRAND.email}
+                label={`Copy email ${BRAND.email}`}
+                tone="dark"
+              />
+            </div>
             <div className="flex flex-wrap items-center gap-3 pt-2 text-xs font-bold text-cream/80">
               <a
                 href={BRAND.links.whatsappBusiness}
