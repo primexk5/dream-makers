@@ -80,9 +80,9 @@ export function HeroSection({ onNavigate, onOpenOrderModal }) {
           className="absolute inset-0 -z-20 h-full w-full object-cover object-center lg:hidden"
         />
       </AnimatePresence>
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-chocolate/85 via-chocolate/55 to-chocolate/90 lg:hidden" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-chocolate/80 via-chocolate/45 to-chocolate/90 lg:hidden" />
 
-      <div className="relative z-10 mx-auto flex min-h-[inherit] w-full max-w-6xl flex-col px-4 pb-10 pt-7 sm:px-8 sm:pb-14 sm:pt-12 lg:min-h-0 lg:pb-0 lg:pt-4">
+      <div className="relative z-10 mx-auto flex min-h-[inherit] w-full max-w-6xl flex-col justify-between px-4 pb-10 pt-8 sm:px-8 sm:pb-14 sm:pt-12 lg:min-h-0 lg:pb-12 lg:pt-6">
         <motion.div
           initial={{ opacity: 0, y: -18 }}
           animate={{ opacity: 1, y: 0 }}
@@ -101,11 +101,11 @@ export function HeroSection({ onNavigate, onOpenOrderModal }) {
           variants={stagger}
           initial="hidden"
           animate="show"
-          className="grid flex-1 grid-cols-1 items-end gap-6 pt-8 sm:gap-8 sm:pt-12 lg:grid-cols-12 lg:gap-4 lg:pt-10"
+          className="grid flex-1 grid-cols-1 items-end gap-7 pt-6 sm:gap-8 sm:pt-10 lg:grid-cols-12 lg:gap-4 lg:pt-10"
         >
           <motion.div
             variants={fadeUp}
-            className="order-2 flex flex-col items-center gap-5 text-center lg:order-1 lg:col-span-4 lg:items-start lg:pb-16 lg:text-left"
+            className="order-1 flex flex-col items-center gap-5 text-center lg:col-span-4 lg:items-start lg:pb-12 lg:text-left"
           >
             <p className="font-display text-xl leading-[1.2] tracking-tight text-cream sm:text-[2rem] sm:leading-[1.15] lg:text-chocolate">
               Baking Smiles
@@ -194,29 +194,18 @@ export function HeroSection({ onNavigate, onOpenOrderModal }) {
 
           <motion.div
             variants={fadeUp}
-            className="order-1 flex flex-col items-center gap-4 text-center lg:order-3 lg:col-span-4 lg:items-start lg:pb-16 lg:pl-8 lg:text-left"
+            className="order-2 flex flex-col items-center gap-3.5 text-center lg:order-3 lg:col-span-4 lg:items-start lg:pb-12 lg:pl-8 lg:text-left"
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.25, duration: 0.45, ease: EASE }}
-              className="rounded-full border border-white/25 bg-chocolate/45 px-4 py-2 text-center backdrop-blur-md lg:hidden"
-            >
-              <p className="font-display text-sm leading-tight text-white uppercase sm:text-base">
-                Crafted fresh, made to celebrate
-              </p>
-            </motion.div>
-
             <TreatThumbnailStrip
               activeKey={activeTreat}
               onSelect={setActiveTreat}
             />
 
-            <RatingPill />
-
             <Text variant="caption" className="max-w-sm text-cream/90 leading-relaxed lg:max-w-[260px] lg:text-chocolate/80">
               {spotlight.caption}
             </Text>
+
+            <RatingPill />
           </motion.div>
         </motion.div>
       </div>

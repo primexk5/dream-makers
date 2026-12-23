@@ -12,7 +12,7 @@ const POLICY_LINKS = [
 export function Footer({ onNavigate, onOpenCookieSettings }) {
   return (
     <footer className="w-full bg-chocolate text-cream">
-      <div className="w-full max-w-6xl mx-auto px-4 sm:px-8 py-12">
+      <div className="w-full max-w-6xl mx-auto px-4 sm:px-8 pt-12 pb-24 sm:py-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
           <div className="md:col-span-5 flex flex-col gap-3">
             <div className="flex items-center gap-3.5">

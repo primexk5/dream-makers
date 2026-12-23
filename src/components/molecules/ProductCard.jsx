@@ -37,11 +37,11 @@ export function ProductCard({ item, onOrderClick }) {
       whileHover={hoverLift}
       className="group flex flex-col items-center text-center gap-4"
     >
-      {/* Clean soft gray/cream card matching Image 2 */}
-      <div className="w-full bg-[#F7F5F3] rounded-2xl p-6 flex flex-col justify-between gap-4 min-h-[290px] transition-transform duration-150 group-hover:-translate-y-1">
-        {/* Top-right price only */}
+      {/* Clean soft cream card */}
+      <div className="w-full bg-[#F7F5F3] rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4 min-h-[300px] border border-chocolate/5">
+        {/* Top-right price pill */}
         <div className="flex justify-end">
-          <span className="font-sans font-bold text-sm sm:text-base text-chocolate">
+          <span className="inline-flex items-center rounded-full border border-chocolate/10 bg-white/95 px-3 py-1 font-sans font-bold text-xs sm:text-sm text-chocolate shadow-2xs">
             {item.price || item.serves}
           </span>
         </div>
@@ -63,7 +63,7 @@ export function ProductCard({ item, onOrderClick }) {
                     ? 'center top'
                     : item.imagePosition || 'center',
               }}
-              className="h-40 w-full rounded-xl object-cover transition-[filter] duration-150 group-hover/img:brightness-95"
+              className="h-44 sm:h-48 w-full rounded-xl object-cover transition-[filter] duration-150 group-hover/img:brightness-95"
             />
             <span className="pointer-events-none absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-chocolate/75 text-white opacity-80 shadow-sm transition-opacity duration-150 group-hover/img:opacity-100 sm:opacity-0">
               <FiMaximize2 className="h-3.5 w-3.5" />
@@ -103,7 +103,7 @@ export function ProductCard({ item, onOrderClick }) {
         <h3 className="font-sans font-bold text-base text-chocolate tracking-tight">
           {item.name}
         </h3>
-        <p className="font-sans font-semibold text-xs text-chocolate/60 max-w-[260px] leading-relaxed">
+        <p className="font-sans font-semibold text-xs text-chocolate/70 max-w-[280px] leading-relaxed">
           {item.description}
         </p>
       </div>

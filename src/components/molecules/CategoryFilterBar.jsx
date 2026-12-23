@@ -31,9 +31,9 @@ export function CategoryFilterBar({
 }) {
   return (
     <div className="mt-6 sm:mt-7">
-      {/* Mobile: wrapped category chips so every category is visible without tiny arrows */}
+      {/* Mobile: single-row horizontal scrollable chips */}
       <div
-        className="flex flex-wrap items-center justify-center gap-2 sm:hidden"
+        className="-mx-4 flex flex-nowrap items-center justify-start gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:hidden"
         role="tablist"
         aria-label="Filter menu items"
       >

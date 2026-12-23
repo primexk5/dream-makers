@@ -13,7 +13,7 @@ const VISION_MISSION = [
 
 export function BrandEssenceSection() {
   return (
-    <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-14 sm:pt-16">
+    <section className="w-full max-w-6xl mx-auto px-4 sm:px-8 py-14 sm:py-20">
       <SectionHeader
         eyebrow="WHO WE ARE"
         title="BRAND ESSENCE"
@@ -83,7 +83,7 @@ export function BrandEssenceSection() {
         className="mt-8 soft-shadow"
       >
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-          <div className="md:col-span-5 flex items-center justify-center bg-cream border border-chocolate/10 rounded-2xl">
+          <div className="md:col-span-5 flex items-center justify-center bg-cream border border-chocolate/10 rounded-2xl p-6">
             <Logo variant="full" />
           </div>
           <div className="md:col-span-7 flex flex-col gap-3">

@@ -28,8 +28,8 @@ const VALUES = [
 
 export function OwnerStorySection() {
   return (
-    <section className="bg-white px-5 py-16 sm:px-8 lg:py-24">
-      <div className="mx-auto max-w-7xl">
+    <section className="bg-white px-4 py-14 sm:px-8 lg:py-20">
+      <div className="mx-auto max-w-6xl">
         <SectionHeader
           eyebrow="The hands behind the dream"
           title="Meet the maker"
@@ -56,13 +56,13 @@ export function OwnerStorySection() {
                   src={image.src}
                   alt={image.alt}
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 />
-                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-chocolate via-chocolate/70 to-transparent p-3 pt-10 sm:p-4 sm:pt-12">
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-chocolate via-chocolate/75 to-transparent p-2.5 pt-8 sm:p-4 sm:pt-12">
                   <span className="font-sans text-[9px] font-bold uppercase tracking-widest text-sunshine sm:text-[10px]">
                     {image.kicker}
                   </span>
-                  <p className="mt-1 font-display text-xs uppercase leading-tight text-white sm:text-sm">
+                  <p className="mt-0.5 line-clamp-2 font-display text-[11px] uppercase leading-tight text-white sm:mt-1 sm:text-sm">
                     {image.title}
                   </p>
                 </figcaption>

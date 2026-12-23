@@ -42,11 +42,13 @@ export function buildOrderMessage(order = {}) {
     ? '_Kindly share tuition, schedule & next intake details. Thank you!_'
     : '_Kindly confirm availability, price & pickup/delivery. Thank you!_';
 
+  const dateLabel = isTraining ? 'Preferred Start' : 'Pickup Date';
+
   const detailLines = [
     `• *Category:* ${category}`,
     `• *Item:* ${itemName || 'Please help me choose'}`,
     price ? `• *Price:* ${price}` : '',
-    pickupDate ? `• *Pickup Date:* ${pickupDate}` : '',
+    pickupDate ? `• *${dateLabel}:* ${pickupDate}` : '',
     eventDate ? `• *Event Date:* ${eventDate}` : '',
     notes ? `• *Notes:* ${notes}` : '',
   ].filter(Boolean);
@@ -66,7 +68,6 @@ export function buildOrderMessage(order = {}) {
     ...(customerLines.length ? ['', '*Customer Info*', ...customerLines] : []),
     '',
     '━━━━━━━━━━━━━━',
-    '📎 _Order image attached below (downloaded to your device)._',
     closingLine,
   ]
     .join('\n')
@@ -270,6 +271,7 @@ export async function createOrderImage(order = {}) {
 
   const pickupDate = formatDate(order.pickupDate);
   const eventDate = formatDate(order.eventDate);
+  const isTrainingOrder = lowerCat.includes('train');
 
   let rowY = 500;
   rowY = drawRow(ctx, 'Category', order.category, rowY) + 54;
@@ -277,7 +279,7 @@ export async function createOrderImage(order = {}) {
   if (order.price) rowY = drawRow(ctx, 'Price', order.price, rowY) + 54;
   rowY = drawRow(ctx, 'Name', order.customerName, rowY) + 54;
   rowY = drawRow(ctx, 'Phone', order.customerPhone, rowY) + 54;
-  rowY = drawRow(ctx, 'Pickup Date', pickupDate, rowY) + 54;
+  rowY = drawRow(ctx, isTrainingOrder ? 'Preferred Start' : 'Pickup Date', pickupDate, rowY) + 54;
   if (eventDate) rowY = drawRow(ctx, 'Event Date', eventDate, rowY) + 54;
   rowY = drawRow(ctx, 'Details', order.notes, rowY, {
     maxLines: 3,

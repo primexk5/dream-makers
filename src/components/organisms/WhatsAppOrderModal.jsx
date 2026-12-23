@@ -17,7 +17,7 @@ import {
 import { FaWhatsapp } from 'react-icons/fa6';
 import { AnimatePresence, motion } from 'motion/react';
 import { CardSurface, Heading } from '../atoms';
-import { BRAND, buildWhatsAppUrl, isMobileDevice } from '../../tokens/brand';
+import { BRAND, buildWhatsAppUrl, buildWhatsAppWebUrl, isMobileDevice } from '../../tokens/brand';
 import { EASE } from '../../animation';
 import {
   buildOrderMessage,
@@ -71,6 +71,7 @@ export function WhatsAppOrderModal({ isOpen, initialItem, onClose }) {
   const [isSending, setIsSending] = useState(false);
   const [status, setStatus] = useState('');
   const [statusIsError, setStatusIsError] = useState(false);
+  const [popupBlockedUrl, setPopupBlockedUrl] = useState('');
   const [errors, setErrors] = useState({});
   const [attempted, setAttempted] = useState(false);
   const closeButtonRef = useRef(null);
@@ -93,6 +94,7 @@ export function WhatsAppOrderModal({ isOpen, initialItem, onClose }) {
   useEffect(() => {
     if (!isOpen) return;
     showStatus('');
+    setPopupBlockedUrl('');
     setErrors({});
     setAttempted(false);
     setIsSending(false);
@@ -132,6 +134,7 @@ export function WhatsAppOrderModal({ isOpen, initialItem, onClose }) {
   };
   const composedMessage = buildOrderMessage(order);
   const whatsappUrl = buildWhatsAppUrl(composedMessage, phoneIndex);
+  const whatsappWebUrl = buildWhatsAppWebUrl(composedMessage, phoneIndex);
 
   const showStatus = (message, isError = false) => {
     setStatus(message);
@@ -210,6 +213,8 @@ export function WhatsAppOrderModal({ isOpen, initialItem, onClose }) {
   };
 
   const handleCopy = async () => {
+    if (!validateForSend()) return;
+    setPopupBlockedUrl('');
     try {
       const blob = await toImageBlob(await createOrderImage(order));
       const copied = await copyImage(blob);
@@ -226,6 +231,7 @@ export function WhatsAppOrderModal({ isOpen, initialItem, onClose }) {
 
   const handleDownload = async () => {
     if (!validateForSend()) return;
+    setPopupBlockedUrl('');
     setIsSending(true);
     showStatus('');
     try {
@@ -240,10 +246,23 @@ export function WhatsAppOrderModal({ isOpen, initialItem, onClose }) {
     }
   };
 
-  const handleSend = async () => {
+  const handleSend = async ({ useWeb = false } = {}) => {
     if (!validateForSend()) return;
     setIsSending(true);
+    setPopupBlockedUrl('');
     showStatus('');
+
+    const onMobile = isMobileDevice();
+    const targetUrl = !onMobile && useWeb ? whatsappWebUrl : whatsappUrl;
+    let desktopPopupBlocked = false;
+
+    // On desktop, open WhatsApp synchronously inside the click gesture before any
+    // await or setTimeout so browsers do not block the new tab.
+    if (!onMobile) {
+      const popup = window.open(targetUrl, '_blank', 'noopener,noreferrer');
+      desktopPopupBlocked = !popup;
+      setPopupBlockedUrl(desktopPopupBlocked ? targetUrl : '');
+    }
 
     let imageDownloaded = false;
     let imageCopied = false;
@@ -251,7 +270,7 @@ export function WhatsAppOrderModal({ isOpen, initialItem, onClose }) {
     try {
       const image = await createOrderImage(order);
       const blob = await toImageBlob(image);
-      downloadBlob(blob, `order-${Date.now()}.png`);
+      downloadBlob(blob, getOrderImageFilename(order));
       imageDownloaded = true;
       imageCopied = await copyImage(blob);
     } catch {
@@ -259,32 +278,44 @@ export function WhatsAppOrderModal({ isOpen, initialItem, onClose }) {
       imageCopied = false;
     }
 
-    window.setTimeout(() => {
-      if (isMobileDevice()) {
-        window.location.href = whatsappUrl;
-        return;
-      }
+    setIsSending(false);
 
-      const opened = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-      if (!opened) {
-        const link = document.createElement('a');
-        link.href = whatsappUrl;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.click();
-      }
-    }, 150);
+    if (onMobile) {
+      showStatus(
+        imageDownloaded
+          ? 'Opening WhatsApp. Order image saved to your device.'
+          : 'Opening WhatsApp.'
+      );
+      window.setTimeout(() => {
+        window.location.href = targetUrl;
+      }, 120);
+      return;
+    }
 
+    if (desktopPopupBlocked) {
+      showStatus(
+        'Your browser blocked the WhatsApp tab. Click "Open WhatsApp Chat" below to continue.',
+        true
+      );
+      return;
+    }
+
+    const destinationLabel = useWeb ? 'WhatsApp Web' : 'WhatsApp';
     showStatus(
       imageCopied
-        ? 'Opening WhatsApp chat. Image copied to clipboard — paste it in the chat.'
+        ? `${destinationLabel} opened in a new tab. Order image copied — paste it in the chat.`
         : imageDownloaded
-          ? 'Opening WhatsApp chat. Image downloaded — paste or attach it in the chat.'
-          : 'Opening WhatsApp chat. Image generation failed.',
-      !imageCopied && !imageDownloaded
+          ? `${destinationLabel} opened in a new tab. Order image downloaded — attach it in the chat if needed.`
+          : `${destinationLabel} opened in a new tab.`
     );
-    setIsSending(false);
   };
+
+  const todayMin = (() => {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(
+      now.getDate()
+    ).padStart(2, '0')}`;
+  })();
 
   return (
     <AnimatePresence>
@@ -311,20 +342,20 @@ export function WhatsAppOrderModal({ isOpen, initialItem, onClose }) {
             transition={{ duration: 0.32, ease: EASE }}
             variant="surface"
             rounded="rounded-3xl"
-            padding="p-6 sm:p-8"
-            className="w-full max-w-lg relative shadow-2xl max-h-[92vh] sm:max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-chocolate/15"
+            padding="p-5 sm:p-8"
+            className="w-full max-w-lg relative shadow-2xl max-h-[92dvh] sm:max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-chocolate/15"
           >
             <button
               ref={closeButtonRef}
               type="button"
               onClick={onClose}
               aria-label="Close order dialog"
-              className="absolute top-5 right-5 w-9 h-9 rounded-full bg-cream flex items-center justify-center text-chocolate hover:bg-sunshine cursor-pointer"
+              className="absolute top-4 right-4 sm:top-5 sm:right-5 w-9 h-9 rounded-full bg-cream flex items-center justify-center text-chocolate hover:bg-sunshine cursor-pointer"
             >
               <FiX className="w-5 h-5" />
             </button>
 
-            <div className="flex flex-col gap-5">
+            <div className="flex flex-col gap-4 sm:gap-5">
               <div className="pr-10">
                 <Heading id="order-modal-title" as="h2" size="h3">
                   ORDER / ENQUIRE
@@ -349,7 +380,7 @@ export function WhatsAppOrderModal({ isOpen, initialItem, onClose }) {
                       aria-label={cat.value}
                       aria-pressed={category === cat.value}
                       onClick={() => handleFieldChange('category', cat.value)}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer transition-colors ${
+                      className={`min-h-10 px-3.5 py-2 rounded-full text-xs font-bold cursor-pointer transition-colors ${
                         category === cat.value
                           ? 'bg-chocolate text-white'
                           : 'bg-[#F6F4F2] text-chocolate hover:bg-cream'
@@ -443,11 +474,12 @@ export function WhatsAppOrderModal({ isOpen, initialItem, onClose }) {
                     className="inline-flex items-center gap-2 font-sans font-bold text-xs uppercase tracking-wider text-chocolate"
                   >
                     <FiCalendar className="h-3.5 w-3.5 text-tangerine stroke-[2.5]" />
-                    Pickup date
+                    {category === 'Culinary Training' ? 'Preferred start date' : 'Pickup date'}
                   </label>
                   <input
                     id="order-pickup"
                     type="date"
+                    min={todayMin}
                     value={pickupDate}
                     onChange={(e) => handleFieldChange('pickupDate', e.target.value)}
                     onBlur={() => handleFieldBlur('pickupDate')}
@@ -480,6 +512,7 @@ export function WhatsAppOrderModal({ isOpen, initialItem, onClose }) {
                       <input
                         id="order-event-date"
                         type="date"
+                        min={pickupDate || todayMin}
                         value={eventDate}
                         onChange={(e) => handleFieldChange('eventDate', e.target.value)}
                         onBlur={() => handleFieldBlur('eventDate')}
@@ -528,7 +561,7 @@ export function WhatsAppOrderModal({ isOpen, initialItem, onClose }) {
                       aria-label={`Send order to ${phone.display}`}
                       aria-pressed={phoneIndex === idx}
                       onClick={() => setPhoneIndex(idx)}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer ${
+                      className={`min-h-10 px-3.5 py-2 rounded-full text-xs font-bold cursor-pointer ${
                         phoneIndex === idx ? 'bg-tangerine text-white' : 'bg-[#F6F4F2] text-chocolate'
                       }`}
                     >
@@ -541,31 +574,54 @@ export function WhatsAppOrderModal({ isOpen, initialItem, onClose }) {
               {status && (
                 <div
                   role="status"
-                  className={`flex items-start gap-2 rounded-xl border px-4 py-3 text-xs font-bold leading-relaxed ${
+                  className={`flex flex-col gap-2 rounded-xl border px-4 py-3 text-xs font-bold leading-relaxed ${
                     statusIsError
                       ? 'border-tangerine/30 bg-tangerine/10 text-tangerine'
                       : 'border-leaf/25 bg-leaf/10 text-leaf'
                   }`}
                 >
-                  {statusIsError ? (
-                    <FiX className="mt-0.5 h-4 w-4 shrink-0 stroke-[2.5]" />
-                  ) : (
-                    <FiCheck className="mt-0.5 h-4 w-4 shrink-0 stroke-[2.5]" />
+                  <div className="flex items-start gap-2">
+                    {statusIsError ? (
+                      <FiX className="mt-0.5 h-4 w-4 shrink-0 stroke-[2.5]" />
+                    ) : (
+                      <FiCheck className="mt-0.5 h-4 w-4 shrink-0 stroke-[2.5]" />
+                    )}
+                    <span>{status}</span>
+                  </div>
+                  {popupBlockedUrl && (
+                    <a
+                      href={popupBlockedUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex w-fit items-center gap-1.5 rounded-full bg-chocolate px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-white hover:bg-tangerine transition-colors"
+                    >
+                      <FaWhatsapp className="h-3.5 w-3.5" />
+                      Open WhatsApp Chat
+                    </a>
                   )}
-                  {status}
                 </div>
               )}
 
               <div className="pt-2 flex flex-col gap-3">
                 <button
                   type="button"
-                  onClick={handleSend}
+                  onClick={() => handleSend()}
                   disabled={isSending}
-                  aria-label="Open direct WhatsApp chat, copy and download the order image"
+                  aria-label="Send order on WhatsApp and save order summary image"
                   className="w-full inline-flex items-center justify-center gap-2 bg-chocolate hover:bg-tangerine disabled:opacity-60 text-white font-sans font-bold text-sm py-3 px-6 rounded-full transition-colors cursor-pointer"
                 >
                   <FaWhatsapp className="w-4 h-4" />
-                  {isSending ? 'OPENING CHAT...' : 'DIRECT DM + IMAGE'}
+                  {isSending ? 'OPENING WHATSAPP...' : 'SEND ORDER ON WHATSAPP'}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleSend({ useWeb: true })}
+                  disabled={isSending}
+                  className="hidden sm:inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-chocolate/15 bg-cream/70 hover:bg-cream py-2 px-4 font-sans font-bold text-xs text-chocolate transition-colors cursor-pointer"
+                >
+                  <FiExternalLink className="w-3.5 h-3.5 text-tangerine" />
+                  Using WhatsApp Web? Open directly in browser
                 </button>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">

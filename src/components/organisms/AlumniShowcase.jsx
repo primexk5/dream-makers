@@ -110,10 +110,11 @@ export function AlumniShowcase({ onNavigate, onOpenOrderModal }) {
             <p className="font-sans text-sm sm:text-base leading-relaxed text-chocolate/75 max-w-2xl">
               Learn cake artistry, pastry production, culinary skills, beverages and workplace competencies from a team that trains for the real world.
             </p>
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex w-full flex-col items-stretch gap-3 pt-1 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
               <Button
                 variant="primary"
                 size="lg"
+                className="w-full sm:w-auto"
                 onClick={() =>
                   onOpenOrderModal({
                     name: 'Culinary Training Enrollment',
@@ -123,7 +124,7 @@ export function AlumniShowcase({ onNavigate, onOpenOrderModal }) {
               >
                 ENROLL NOW
               </Button>
-              <Button variant="secondary" onClick={() => onNavigate('training')}>
+              <Button variant="secondary" className="w-full sm:w-auto" onClick={() => onNavigate('training')}>
                 VIEW TRAINING TRACKS
                 <FiArrowRight className="w-4 h-4 stroke-[3]" />
               </Button>

@@ -33,7 +33,7 @@ export function TreatThumbnailStrip({ activeKey, onSelect }) {
             {isActive && (
               <motion.span
                 layoutId="active-treat-thumbnail"
-                className="absolute inset-0 rounded-xl bg-chocolate ring-2 ring-tangerine ring-offset-2 ring-offset-cream"
+                className="absolute inset-0 rounded-xl bg-chocolate ring-2 ring-tangerine ring-offset-2 ring-offset-chocolate lg:ring-offset-cream"
                 transition={{ type: 'spring', stiffness: 360, damping: 28 }}
               />
             )}

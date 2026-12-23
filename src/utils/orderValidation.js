@@ -9,7 +9,13 @@ const CATEGORIES = [
   'Culinary Training',
 ];
 
-const today = () => new Date().toISOString().slice(0, 10);
+function getLocalToday() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
 
 const nameMessages = {
   'any.required': 'Please enter your name.',
@@ -36,73 +42,77 @@ const notesMessages = {
   'string.max': 'Please keep details under 500 characters.',
 };
 
-const orderSchema = Joi.object({
-  category: Joi.string()
-    .valid(...CATEGORIES)
-    .required()
-    .messages({
-      'any.required': 'Please choose a category.',
-      'string.empty': 'Please choose a category.',
-      'any.only': 'Please choose a valid category.',
-    }),
-  itemName: Joi.string()
-    .trim()
-    .min(2)
-    .max(120)
-    .required()
-    .messages({
-      'any.required': 'Please enter the item you want.',
-      'string.empty': 'Please enter the item you want.',
-      'string.min': 'Item must be at least 2 characters.',
-      'string.max': 'Item must be 120 characters or less.',
-    }),
-  customerName: Joi.string()
-    .trim()
-    .min(2)
-    .max(60)
-    .pattern(/^[A-Za-zÀ-ÖØ-öø-ÿ]+(?:[ '-][A-Za-zÀ-ÖØ-öø-ÿ]+)*$/)
-    .required()
-    .messages(nameMessages),
-  customerPhone: Joi.string()
-    .trim()
-    .required()
-    .custom((value, helpers) => {
-      const digits = value.replace(/\D/g, '');
-      let local = digits;
+function createOrderSchema() {
+  const todayStr = getLocalToday();
 
-      if (digits.startsWith('234')) local = digits.slice(3);
-      else if (digits.startsWith('0')) local = digits.slice(1);
-
-      if (!/^\d{10}$/.test(local)) return helpers.error('phone.invalid');
-      return value;
-    })
-    .messages(phoneMessages),
-  pickupDate: Joi.date()
-    .iso()
-    .empty('')
-    .min(today())
-    .required()
-    .messages(dateMessages),
-  eventDate: Joi.when('category', {
-    is: 'Event Services',
-    then: Joi.date()
-      .iso()
-      .empty('')
-      .min(Joi.ref('pickupDate'))
+  return Joi.object({
+    category: Joi.string()
+      .valid(...CATEGORIES)
       .required()
       .messages({
-        ...dateMessages,
-        'any.required': 'Please choose the event date.',
-        'string.empty': 'Please choose the event date.',
-        'date.min': 'Event date must be on or after the pickup date.',
+        'any.required': 'Please choose a category.',
+        'string.empty': 'Please choose a category.',
+        'any.only': 'Please choose a valid category.',
       }),
-    otherwise: Joi.optional().allow(''),
-  }),
-  notes: Joi.string().trim().max(500).allow('').optional().messages(notesMessages),
-});
+    itemName: Joi.string()
+      .trim()
+      .min(2)
+      .max(120)
+      .required()
+      .messages({
+        'any.required': 'Please enter the item you want.',
+        'string.empty': 'Please enter the item you want.',
+        'string.min': 'Item must be at least 2 characters.',
+        'string.max': 'Item must be 120 characters or less.',
+      }),
+    customerName: Joi.string()
+      .trim()
+      .min(2)
+      .max(60)
+      .pattern(/^[A-Za-zÀ-ÖØ-öø-ÿ]+(?:[ '-][A-Za-zÀ-ÖØ-öø-ÿ]+)*$/)
+      .required()
+      .messages(nameMessages),
+    customerPhone: Joi.string()
+      .trim()
+      .required()
+      .custom((value, helpers) => {
+        const digits = value.replace(/\D/g, '');
+        let local = digits;
+
+        if (digits.startsWith('234')) local = digits.slice(3);
+        else if (digits.startsWith('0')) local = digits.slice(1);
+
+        if (!/^\d{10}$/.test(local)) return helpers.error('phone.invalid');
+        return value;
+      })
+      .messages(phoneMessages),
+    pickupDate: Joi.date()
+      .iso()
+      .empty('')
+      .min(todayStr)
+      .required()
+      .messages(dateMessages),
+    eventDate: Joi.when('category', {
+      is: 'Event Services',
+      then: Joi.date()
+        .iso()
+        .empty('')
+        .min(Joi.ref('pickupDate'))
+        .required()
+        .messages({
+          ...dateMessages,
+          'any.required': 'Please choose the event date.',
+          'string.empty': 'Please choose the event date.',
+          'date.min': 'Event date must be on or after the pickup date.',
+        }),
+      otherwise: Joi.optional().allow(''),
+    }),
+    notes: Joi.string().trim().max(500).allow('').optional().messages(notesMessages),
+  });
+}
 
 export function validateOrderValues(values) {
-  const { error } = orderSchema.validate(values, {
+  const { error } = createOrderSchema().validate(values, {
     abortEarly: false,
     allowUnknown: false,
     convert: true,

@@ -92,9 +92,9 @@ export function ContactSection({ onOpenOrderModal }) {
               <button
                 type="button"
                 onClick={() => onOpenOrderModal()}
-                className="col-span-2 inline-flex items-center justify-center gap-2 bg-tangerine hover:bg-chocolate text-white font-sans font-bold text-xs sm:text-sm px-6 py-3 rounded-full transition-colors cursor-pointer sm:col-span-1"
+                className="col-span-2 inline-flex min-h-11 items-center justify-center gap-2 bg-tangerine hover:bg-chocolate text-white font-sans font-bold text-xs sm:text-sm px-6 py-3 rounded-full transition-colors cursor-pointer sm:col-span-1"
               >
-                <FaWhatsapp className="w-4 h-4" />
+                <FaWhatsapp className="w-4 h-4 shrink-0" />
                 Order on WhatsApp
               </button>
 
@@ -102,40 +102,40 @@ export function ContactSection({ onOpenOrderModal }) {
                 href={BRAND.links.whatsappBusiness}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-1.5 bg-[#F7F5F3] hover:bg-sunshine text-chocolate font-sans font-bold text-xs px-3 py-3 rounded-full transition-colors sm:w-auto sm:px-4"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 bg-[#F7F5F3] hover:bg-sunshine text-chocolate font-sans font-bold text-[11px] sm:text-xs px-3 py-2.5 rounded-full transition-colors sm:w-auto sm:px-4"
               >
-                <FaWhatsapp className="w-3.5 h-3.5" />
-                WhatsApp Direct
+                <FaWhatsapp className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">WhatsApp Direct</span>
               </a>
 
               <a
                 href={BRAND.links.whatsappQr}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-1.5 bg-[#F7F5F3] hover:bg-sunshine text-chocolate font-sans font-bold text-xs px-3 py-3 rounded-full transition-colors sm:w-auto sm:px-4"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 bg-[#F7F5F3] hover:bg-sunshine text-chocolate font-sans font-bold text-[11px] sm:text-xs px-3 py-2.5 rounded-full transition-colors sm:w-auto sm:px-4"
               >
-                <FaQrcode className="w-3.5 h-3.5" />
-                Add Contact
+                <FaQrcode className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">Add Contact</span>
               </a>
 
               <a
                 href={BRAND.links.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-1.5 bg-[#F7F5F3] hover:bg-blush text-chocolate font-sans font-bold text-xs px-3 py-3 rounded-full transition-colors sm:w-auto sm:px-4"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 bg-[#F7F5F3] hover:bg-blush text-chocolate font-sans font-bold text-[11px] sm:text-xs px-3 py-2.5 rounded-full transition-colors sm:w-auto sm:px-4"
               >
-                <FaInstagram className="w-3.5 h-3.5 text-tangerine" />
-                {BRAND.links.instagramHandle}
+                <FaInstagram className="w-3.5 h-3.5 shrink-0 text-tangerine" />
+                <span className="truncate">{BRAND.links.instagramHandle}</span>
               </a>
 
               <a
                 href={BRAND.links.facebookMain}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-1.5 bg-[#F7F5F3] hover:bg-sky text-chocolate font-sans font-bold text-xs px-3 py-3 rounded-full transition-colors sm:w-auto sm:px-4"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 bg-[#F7F5F3] hover:bg-sky text-chocolate font-sans font-bold text-[11px] sm:text-xs px-3 py-2.5 rounded-full transition-colors sm:w-auto sm:px-4"
               >
-                <FaFacebookF className="w-3.5 h-3.5 text-grape" />
-                Facebook
+                <FaFacebookF className="w-3.5 h-3.5 shrink-0 text-grape" />
+                <span className="truncate">Facebook</span>
               </a>
             </div>
           </div>
@@ -168,7 +168,7 @@ export function ContactSection({ onOpenOrderModal }) {
               href={directionsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-1 inline-flex w-fit items-center justify-center gap-2 rounded-full bg-chocolate px-5 py-3 font-sans text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-tangerine"
+              className="mt-1 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-chocolate px-5 py-3 font-sans text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-tangerine sm:w-fit"
             >
               Get Directions
               <FiExternalLink className="h-3.5 w-3.5" />

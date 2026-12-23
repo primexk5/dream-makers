@@ -70,5 +70,14 @@ export function buildWhatsAppUrl(
     return `https://api.whatsapp.com/send?phone=${phone.international}&text=${encodedText}`;
   }
 
+  return `https://wa.me/${phone.international}?text=${encodedText}`;
+}
+
+export function buildWhatsAppWebUrl(
+  message = buildQuickOrderMessage(),
+  phoneIndex = 0
+) {
+  const phone = BRAND.phones[phoneIndex] || BRAND.phones[0];
+  const encodedText = encodeURIComponent(message);
   return `https://web.whatsapp.com/send?phone=${phone.international}&text=${encodedText}`;
 }

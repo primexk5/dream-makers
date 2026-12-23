@@ -15,7 +15,7 @@ export function StickyWhatsAppButton({ onClick }) {
         aria-label="Order on WhatsApp"
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.92 }}
-        className="inline-flex items-center gap-2 bg-chocolate hover:bg-tangerine text-white font-sans font-bold text-xs sm:text-sm px-4 py-3 rounded-full shadow-lg transition-colors cursor-pointer sm:px-5"
+        className="inline-flex items-center gap-2 bg-chocolate hover:bg-tangerine text-white border border-sunshine/40 font-sans font-bold text-xs sm:text-sm px-4 py-3 rounded-full shadow-lg transition-colors cursor-pointer sm:px-5"
       >
         <FaWhatsapp className="w-5 h-5 text-sunshine sm:w-4 sm:h-4" />
         <span className="hidden sm:inline">Order on WhatsApp</span>

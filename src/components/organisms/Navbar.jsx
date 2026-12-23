@@ -92,26 +92,39 @@ export function Navbar({ currentPage, onNavigate, onOpenOrderModal }) {
             </Button>
           </div>
 
-          <motion.button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            whileTap={{ scale: 0.9 }}
-            className="lg:hidden shrink-0 p-2 sm:p-2.5 rounded-xl border border-chocolate/15 bg-white text-chocolate hover:bg-sunshine/40 cursor-pointer"
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={mobileOpen}
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={mobileOpen ? 'close' : 'open'}
-                initial={{ opacity: 0, rotate: -45 }}
-                animate={{ opacity: 1, rotate: 0 }}
-                exit={{ opacity: 0, rotate: 45 }}
-                transition={{ duration: 0.18 }}
-              >
-                {mobileOpen ? <FiX className="w-5 h-5" /> : <FiMenu className="w-5 h-5" />}
-              </motion.span>
-            </AnimatePresence>
-          </motion.button>
+          <div className="flex items-center gap-2 lg:hidden">
+            <Button
+              variant="tangerine"
+              size="sm"
+              className="md:hidden px-3 py-2 text-[10px]"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenOrderModal();
+              }}
+            >
+              ORDER
+            </Button>
+            <motion.button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              whileTap={{ scale: 0.9 }}
+              className="shrink-0 p-2 sm:p-2.5 rounded-xl border border-chocolate/15 bg-white text-chocolate hover:bg-sunshine/40 cursor-pointer"
+              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileOpen}
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={mobileOpen ? 'close' : 'open'}
+                  initial={{ opacity: 0, rotate: -45 }}
+                  animate={{ opacity: 1, rotate: 0 }}
+                  exit={{ opacity: 0, rotate: 45 }}
+                  transition={{ duration: 0.18 }}
+                >
+                  {mobileOpen ? <FiX className="w-5 h-5" /> : <FiMenu className="w-5 h-5" />}
+                </motion.span>
+              </AnimatePresence>
+            </motion.button>
+          </div>
         </div>
 
         <nav className="hidden lg:flex justify-center pb-3" aria-label="Main navigation">
@@ -135,7 +148,7 @@ export function Navbar({ currentPage, onNavigate, onOpenOrderModal }) {
                       whileHover={{ scale: 1.04 }}
                       whileTap={{ scale: 0.95 }}
                       aria-current={active ? 'page' : undefined}
-                      className={`inline-flex items-center rounded-full px-3.5 py-2 font-sans font-bold text-[11px] uppercase tracking-wider transition-all cursor-pointer ${
+                      className={`inline-flex items-center rounded-full px-2.5 xl:px-3.5 py-2 font-sans font-bold text-[11px] uppercase tracking-wider transition-all cursor-pointer ${
                         active
                           ? 'bg-chocolate text-white'
                           : 'text-chocolate/75 hover:bg-cream hover:text-chocolate'
@@ -227,7 +240,7 @@ export function Navbar({ currentPage, onNavigate, onOpenOrderModal }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.24, ease: EASE }}
-            className="lg:hidden max-h-[calc(100vh-4rem)] overflow-y-auto border-t-2 border-chocolate/10 bg-cream px-4 sm:px-8 pb-6 pt-3"
+            className="lg:hidden max-h-[calc(100dvh-5rem)] overflow-y-auto border-t-2 border-chocolate/10 bg-cream px-4 sm:px-8 pb-6 pt-3"
           >
             <motion.div
               initial="hidden"
@@ -255,10 +268,10 @@ export function Navbar({ currentPage, onNavigate, onOpenOrderModal }) {
                 </motion.button>
               ))}
             </motion.div>
-            <div className="mt-4 flex flex-col gap-2">
+            <div className="mt-4 flex flex-col gap-2.5">
               <a
                 href={`tel:${BRAND.phones[0].tel}`}
-                className="inline-flex items-center justify-center gap-2 font-sans font-bold text-xs text-chocolate/75"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-chocolate/15 bg-white/80 px-4 font-sans font-bold text-xs text-chocolate hover:border-tangerine hover:text-tangerine transition-colors"
               >
                 <FiPhone className="w-3.5 h-3.5 text-tangerine" />
                 Call {BRAND.phones[0].display}

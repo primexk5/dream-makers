@@ -8,7 +8,8 @@ import { stagger, viewportOnce } from '../../animation';
 
 export function CategoryShowcase({ onNavigate, onOpenOrderModal }) {
   return (
-    <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-14 sm:pt-16">
+    <section className="w-full bg-cream/65 py-14 sm:py-20">
+      <div className="w-full max-w-6xl mx-auto px-4 sm:px-8">
       <SectionHeader
         eyebrow="WHAT WE BAKE & COOK"
         title="MADE FOR YOUR TABLE"
@@ -56,10 +57,11 @@ export function CategoryShowcase({ onNavigate, onOpenOrderModal }) {
             <Text variant="body">
               From showstopping tiered cakes to full small-chops platters and party jollof trays, we host every detail with warmth and generous portions.
             </Text>
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex w-full flex-col items-stretch gap-3 pt-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <Button
                 variant="primary"
                 size="md"
+                className="w-full sm:w-auto"
                 onClick={() =>
                   onOpenOrderModal({
                     name: 'Event Catering & Custom Cake',
@@ -69,7 +71,7 @@ export function CategoryShowcase({ onNavigate, onOpenOrderModal }) {
               >
                 BOOK YOUR EVENT
               </Button>
-              <Button variant="ghost" onClick={() => onNavigate('events')}>
+              <Button variant="ghost" className="w-full sm:w-auto" onClick={() => onNavigate('events')}>
                 EXPLORE EVENTS
                 <FiArrowRight className="w-4 h-4 stroke-[3]" />
               </Button>
@@ -77,6 +79,7 @@ export function CategoryShowcase({ onNavigate, onOpenOrderModal }) {
           </div>
         </div>
       </CardSurface>
+      </div>
     </section>
   );
 }
