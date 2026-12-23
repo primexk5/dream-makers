@@ -83,7 +83,7 @@ export function HeroSection({ onNavigate, onOpenOrderModal }) {
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-chocolate/80 via-chocolate/45 to-chocolate/90 lg:hidden" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 hidden bg-[length:680px_680px] bg-center lg:block"
+        className="pointer-events-none absolute inset-0 -z-10 hidden bg-[length:800px_800px] bg-center lg:block"
         style={{ backgroundImage: "url('/images/hero-pattern.svg')" }}
       />
 

@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="420" viewBox="0 0 420 420">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
   <g fill="none" stroke="#8B7869" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.26">
     <!-- cake slice -->
-    <g transform="translate(68 78) rotate(-10)">
+    <g transform="translate(112 128) rotate(-10)">
       <path d="M0 34 L44 0 L44 34 Z" />
       <path d="M0 34 H44" />
       <path d="M9 26 H35" />
@@ -10,7 +10,7 @@
     </g>
 
     <!-- cupcake -->
-    <g transform="translate(286 66) rotate(8)">
+    <g transform="translate(566 108) rotate(8)">
       <path d="M-18 10 H18 L12 36 H-12 Z" />
       <path d="M-20 10 C-20 -6 -8 -14 0 -14 C8 -14 20 -6 20 10" />
       <path d="M-8 0 C-8 -8 0 -8 0 -2 C0 -8 8 -8 8 0" />
@@ -18,7 +18,7 @@
     </g>
 
     <!-- donut -->
-    <g transform="translate(166 206)">
+    <g transform="translate(306 404)">
       <circle cx="0" cy="0" r="26" />
       <circle cx="0" cy="0" r="8" />
       <path d="M-18 -14 C-12 -8 -6 -12 -2 -18" />
@@ -27,14 +27,14 @@
     </g>
 
     <!-- croissant -->
-    <g transform="translate(338 238) rotate(-8)">
+    <g transform="translate(668 470) rotate(-8)">
       <path d="M-30 8 C-24 -14 -4 -22 12 -12 C24 -4 30 8 28 18 C22 14 16 14 10 20 C4 14 -4 14 -10 20 C-16 14 -24 14 -30 8 Z" />
       <path d="M-12 -8 C-6 0 -4 8 -6 16" />
       <path d="M6 -12 C10 -2 10 8 8 16" />
     </g>
 
     <!-- gift box -->
-    <g transform="translate(76 326) rotate(5)">
+    <g transform="translate(132 656) rotate(5)">
       <rect x="-22" y="-6" width="44" height="32" rx="3" />
       <rect x="-26" y="-16" width="52" height="12" rx="3" />
       <path d="M0 -16 V26" />
@@ -43,7 +43,7 @@
     </g>
 
     <!-- coffee cup -->
-    <g transform="translate(252 350) rotate(-6)">
+    <g transform="translate(524 688) rotate(-6)">
       <path d="M-20 -10 H16 V14 C16 24 8 28 0 28 C-8 28 -16 24 -16 14 Z" />
       <path d="M16 0 H24 C32 0 32 14 24 14 H16" />
       <path d="M-24 34 H24" />
@@ -52,13 +52,13 @@
     </g>
 
     <!-- sparkles -->
-    <g transform="translate(390 126)">
+    <g transform="translate(742 238)">
       <path d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2 Z" />
     </g>
-    <g transform="translate(28 196)">
+    <g transform="translate(68 398)">
       <path d="M0 -7 L1.8 -1.8 L7 0 L1.8 1.8 L0 7 L-1.8 1.8 L-7 0 L-1.8 -1.8 Z" />
     </g>
-    <g transform="translate(198 392)">
+    <g transform="translate(398 758)">
       <path d="M0 -6 L1.5 -1.5 L6 0 L1.5 1.5 L0 6 L-1.5 1.5 L-6 0 L-1.5 -1.5 Z" />
     </g>
   </g>
