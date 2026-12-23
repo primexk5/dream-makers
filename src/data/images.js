@@ -9,6 +9,7 @@ const CAKE_IMAGES = [
   asset('cakes/cake-teal-15k.jpg'),
   asset('cakes/cake-pink-15k.jpg'),
   asset('cakes/cake-blue-drip-15k.jpg'),
+  asset('cakes/cake-blush-floral.jpg'),
 ];
 
 const PASTRY_IMAGES = [
@@ -73,7 +74,7 @@ export const CATEGORY_IMAGES = {
   foods: FOOD_IMAGES[0],
   drinks: DRINK_IMAGES[1],
   events: EVENT_IMAGES[0],
-  training: asset('training/graduation-collage.jpg'),
+  training: asset('training/graduation-group.jpg'),
 };
 
 const PRODUCT_IMAGE_POOLS = {
@@ -104,6 +105,8 @@ export const PAST_WORKS_IMAGES = [
   { src: CAKE_IMAGES[0], title: 'Royal Red & Gold Celebration Cake', tag: 'Cakes' },
   { src: CAKE_IMAGES[1], title: 'Golden 70th Birthday Cake', tag: 'Cakes' },
   { src: CAKE_IMAGES[5], title: 'Teal Rosette Birthday Cake', tag: 'Cakes' },
+  { src: CAKE_IMAGES[8], title: 'Blush Floral Celebration Cake', tag: 'Cakes' },
+  { src: asset('training/graduation-group.jpg'), title: 'Training Graduation Day', tag: 'Training' },
   { src: PASTRY_IMAGES[8], title: 'Golden Meat Pie', tag: 'Pastries' },
   { src: PASTRY_IMAGES[2], title: 'Small Chops Platter', tag: 'Small Chops' },
   { src: PASTRY_IMAGES[1], title: 'Fresh Ring Doughnuts', tag: 'Pastries' },
@@ -122,6 +125,7 @@ export const PAST_WORKS_IMAGES = [
 
 const PRODUCT_IMAGE_BY_ID = {
   'royal-red-gold-celebration-cake': CAKE_IMAGES[0],
+  'blush-floral-celebration-cake': CAKE_IMAGES[8],
   'golden-70th-birthday-cake': CAKE_IMAGES[1],
   'tuxedo-birthday-cake': CAKE_IMAGES[2],
   'floral-ruffle-birthday-cake': CAKE_IMAGES[3],
@@ -148,9 +152,9 @@ const PRODUCT_IMAGE_BY_ID = {
   'homemade-yoghurt-icecream': DRINK_IMAGES[1],
   'wedding-birthday-experiences': EVENT_IMAGES[0],
   'corporate-private-catering': EVENT_IMAGES[2],
-  'cake-artistry-vocational': asset('training/students.jpg'),
-  'pastry-confectionery-training': asset('training/graduation-collage.jpg'),
-  'culinary-food-beverage-training': FOOD_IMAGES[10],
+  'cake-artistry-vocational': asset('training/graduation-group.jpg'),
+  'pastry-confectionery-training': asset('training/ingredients-spread-1.jpg'),
+  'culinary-food-beverage-training': asset('training/stove-practice-1.jpg'),
   'safety-professional-competencies': asset('certification.jpg'),
 };
 
@@ -187,6 +191,8 @@ export const CATEGORY_GALLERIES = {
     { src: asset('foods/rice-fish-moi-moi.jpg'), title: 'Rice, Fish & Moi Moi' },
     { src: asset('foods/sauteed-vegetables.jpg'), title: 'Sauteed Vegetables' },
     { src: asset('foods/mixed-vegetables.jpg'), title: 'Mixed Vegetables' },
+    { src: asset('foods/swallow-egusi-pots.jpg'), title: 'Swallow & Egusi Soup' },
+    { src: asset('foods/jollof-rice-plantain-chicken.jpg'), title: 'Jollof Rice, Plantain & Chicken' },
   ],
   pastries: [
     { src: asset('pastries/meat-pies.jpg'), title: 'Golden Meat Pies' },
@@ -208,6 +214,30 @@ export const CATEGORY_GALLERIES = {
     { src: asset('events/catering-trays.jpg'), title: 'Event Catering Trays' },
     { src: asset('events/serving-guests.jpg'), title: 'Serving Guests' },
     { src: asset('events/party-rice-tray.jpg'), title: 'Party Rice Tray' },
+  ],
+  training: [
+    { src: asset('training/kitchen-practical.jpg'), title: 'Hands-On Kitchen Practical' },
+    { src: asset('training/kitchen-session-1.jpg'), title: 'Culinary Training Session' },
+    { src: asset('training/kitchen-session-2.jpg'), title: 'Practical Class in Progress' },
+    { src: asset('training/kitchen-session-3.jpg'), title: 'Learning Together in the Kitchen' },
+    { src: asset('training/chopping-practice.jpg'), title: 'Chopping & Prep Practice' },
+    { src: asset('training/vegetable-prep-1.jpg'), title: 'Vegetable Prep' },
+    { src: asset('training/vegetable-prep-2.jpg'), title: 'Knife Skills Practice' },
+    { src: asset('training/mortar-pounding-1.jpg'), title: 'Pounding Practice' },
+    { src: asset('training/mortar-pounding-2.jpg'), title: 'Traditional Pounding' },
+    { src: asset('training/stove-practice-1.jpg'), title: 'Stove & Pot Practice' },
+    { src: asset('training/stove-practice-2.jpg'), title: 'Cooking on the Stove' },
+    { src: asset('training/stove-practice-3.jpg'), title: 'Practical Cooking Session' },
+    { src: asset('training/ingredients-spread-1.jpg'), title: 'Ingredients & Mise en Place' },
+    { src: asset('training/ingredients-spread-2.jpg'), title: 'Class Ingredients Spread' },
+    { src: asset('training/ingredients-spread-3.jpg'), title: 'Ready for Practicals' },
+    { src: asset('training/plating-session-1.jpg'), title: 'Plating & Presentation' },
+    { src: asset('training/tasting-session.jpg'), title: 'Tasting & Review' },
+    { src: asset('training/dining-practice-1.jpg'), title: 'Dining & Service Practice' },
+    { src: asset('training/dining-practice-2.jpg'), title: 'Table Service Practice' },
+    { src: asset('training/fried-rice-tray.jpg'), title: 'Student Practical Output' },
+    { src: asset('training/plated-meals.jpg'), title: 'Plated Student Dishes' },
+    { src: asset('training/graduation-group.jpg'), title: 'Training Graduation Day' },
   ],
 };
 

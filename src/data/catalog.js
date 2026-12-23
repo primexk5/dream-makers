@@ -91,6 +91,17 @@ export const CAKES_CATALOG = [
     artVariant: 'tiered-cake',
   },
   {
+    id: 'blush-floral-celebration-cake',
+    name: 'Blush Floral Celebration Cake',
+    category: 'Cakes',
+    subCategory: 'Luxury Cakes',
+    price: 'Custom Order',
+    serves: 'Floral Statement Cake',
+    imagePosition: 'top',
+    description: 'A tall blush-pink floral showpiece with cascading sugar blooms — made to order for engagements, weddings and milestone celebrations.',
+    artVariant: 'tiered-cake',
+  },
+  {
     id: 'golden-70th-birthday-cake',
     name: 'Golden 70th Birthday Cake',
     category: 'Cakes',

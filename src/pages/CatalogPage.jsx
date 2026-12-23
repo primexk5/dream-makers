@@ -8,6 +8,7 @@ const GALLERY_HEADINGS = {
   foods: 'Fresh from our kitchen',
   pastries: 'Fresh from our bakery & small chops',
   events: 'Fresh from our events',
+  training: 'Inside our training kitchen',
 };
 
 export function CatalogPage({ config, onOpenOrderModal }) {
