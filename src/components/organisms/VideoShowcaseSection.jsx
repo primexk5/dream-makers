@@ -97,6 +97,18 @@ export function VideoShowcaseSection({ onNavigate, onOpenOrderModal }) {
     <section className="relative isolate overflow-hidden bg-chocolate px-5 py-16 text-cream sm:px-8 lg:py-24">
       <div
         aria-hidden="true"
+        className="pointer-events-none absolute -left-24 top-1/4 -z-20 h-96 w-96 rounded-full bg-tangerine/25 blur-[110px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 bottom-[-6rem] -z-20 h-[28rem] w-[28rem] rounded-full bg-sunshine/20 blur-[120px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-[-8rem] -z-20 h-80 w-80 -translate-x-1/2 rounded-full bg-[#D97757]/15 blur-[100px]"
+      />
+      <div
+        aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 bg-[length:800px_800px] bg-center"
         style={{ backgroundImage: "url('/images/hero-pattern-light.svg')" }}
       />
@@ -174,8 +186,12 @@ export function VideoShowcaseSection({ onNavigate, onOpenOrderModal }) {
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={viewportOnce}
             transition={{ duration: 0.6, ease: EASE }}
-            className="order-1 mx-auto w-full max-w-[300px] sm:max-w-[330px] lg:order-2"
+            className="relative order-1 mx-auto w-full max-w-[300px] sm:max-w-[330px] lg:order-2"
           >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-5 -z-10 rounded-[3rem] bg-gradient-to-br from-tangerine/35 via-sunshine/20 to-transparent blur-2xl"
+            />
             <div
               ref={playerRef}
               className="relative aspect-[9/16] overflow-hidden rounded-[2rem] border border-white/15 bg-black shadow-2xl"
